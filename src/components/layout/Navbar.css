@@ -1,19 +1,18 @@
 
 
 .navbar {
-  background-color: #FFFFFF; /* White Background */
-  padding: 1rem 3rem; /* Wider padding for desktop */
+  background-color: #FFFFFF; 
+  padding: 1rem 3rem; 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.05); /* Subtle shadow */
-  font-family: 'Inter', sans-serif; /* Global Inter Font */
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05); 
+  font-family: 'Inter', sans-serif; 
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-/* --- Logo Section --- */
 .nav-brand {
   display: flex;
   align-items: center;
@@ -22,27 +21,24 @@
 }
 
 .nav-brand span {
-  color: #4CAF4F; /* Brand Green */
+  color: #4CAF4F; 
   font-size: 1.6rem;
   font-weight: 700;
-  font-family: 'Poppins', sans-serif; /* Logo keeps Poppins */
+  font-family: 'Poppins', sans-serif;
 }
 
-/* --- Links Section --- */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.5rem; /* Space between links */
+  gap: 2.5rem; 
 }
 
 .nav-item {
-  color: #4A5568; /* Dark Grey text */
+  color: #4A5568;
   text-decoration: none;
-  
-  /* --- UPDATED FONT STYLES --- */
   font-family: 'Inter', sans-serif;
-  font-size: 13.89px;  /* Exact requested size */
-  font-weight: 500;    /* Medium */
+  font-size: 13.89px;  
+  font-weight: 500;    
   
   transition: color 0.2s;
 }

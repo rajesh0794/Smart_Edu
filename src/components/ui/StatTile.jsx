@@ -1,5 +1,5 @@
 import React from 'react';
-import './ui.css'; // Importing the unified CSS
+import './ui.css';
 
 const StatTile = ({ label, value, icon }) => {
   return (

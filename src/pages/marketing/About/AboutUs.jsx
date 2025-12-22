@@ -50,11 +50,11 @@ const AboutUs = () => {
             </p>
           </div>
           <div className="image-content">
-            <img 
-              src="https://img.freepik.com/free-vector/happy-students-classroom_52683-36224.jpg" 
-              alt="Students learning illustration" 
-              className="illustration-img"
-            />
+       <img 
+    src="/assets/about.jpg"
+   alt="Students learning illustration"
+   className="illustration-img"
+/>
           </div>
         </section>
 

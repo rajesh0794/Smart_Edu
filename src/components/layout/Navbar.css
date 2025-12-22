@@ -1,4 +1,4 @@
-/* src/components/layout/Navbar.css */
+
 
 .navbar {
   background-color: #FFFFFF; /* White Background */
@@ -41,7 +41,7 @@
   
   /* --- UPDATED FONT STYLES --- */
   font-family: 'Inter', sans-serif;
-  font-size: 13.14px;  /* Exact requested size */
+  font-size: 13.89px;  /* Exact requested size */
   font-weight: 500;    /* Medium */
   
   transition: color 0.2s;

@@ -54,8 +54,6 @@
   padding: 10px 24px;
   border-radius: 6px;
   text-decoration: none;
-  
-  /* --- UPDATED FONT STYLES --- */
   font-family: 'Inter', sans-serif;
   font-size: 11.14px;  /* Exact requested size */
   font-weight: 500;    /* Medium */
@@ -63,21 +61,20 @@
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 8px; /* Space for arrow */
+  gap: 8px; 
 }
 
 .nav-btn:hover {
-  background-color: #388E3C; /* Darker Green hover */
+  background-color: #388E3C; 
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 900px) {
   .navbar {
     padding: 1rem;
   }
   .nav-links {
-    display: none; /* Hide links on small screens for now */
+    display: none; 
   }
 }

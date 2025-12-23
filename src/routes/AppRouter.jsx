@@ -1,7 +1,5 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-// Correct Imports
 import ProtectedRoute from '../components/auth/ProtectedRoute';
 import Home from '../pages/marketing/Home/Home';
 import LoginPage from '../pages/auth/LoginPage';
@@ -16,15 +14,12 @@ import Contact from '../pages/marketing/Contact/Contact';
 import Address from '../pages/marketing/SchAddress/Address';
 import ForgetPassword from '../pages/auth/ForgetPassword';
 import DashboardParent from '../pages/dashboards/DashboardParent'; 
-
-// --- FIXED IMPORT PATH (Changed './' to '../') ---
 import DashboardTeacher from '../pages/dashboards/DashboardTeacher';
 
 const AppRouter = () => {
   return (
     <BrowserRouter>
       <Routes>
-        {/* --- Public Routes --- */}
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/student-awards" element={<StudentAwards />} />
@@ -32,15 +27,9 @@ const AppRouter = () => {
         <Route path="/calendar" element={<AcademicCalendar />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/address" element={<Address />} />
-
-        {/* --- Auth Routes --- */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
         <Route path="/forget-password" element={<ForgetPassword />} />
-
-        {/* --- PROTECTED ROUTES --- */}
-
-        {/* 1. Admin Dashboard */}
         <Route 
           path="/admin/*" 
           element={

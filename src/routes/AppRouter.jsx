@@ -38,8 +38,6 @@ const AppRouter = () => {
             </ProtectedRoute>
           } 
         />
-
-        {/* 2. Parent Dashboard */}
         <Route 
           path="/Dashboard/Parent" 
           element={
@@ -48,8 +46,6 @@ const AppRouter = () => {
             </ProtectedRoute>
           } 
         />
-
-        {/* 3. Teacher Dashboard (Protected) */}
         <Route 
           path="/Dashboard/Teacher" 
           element={

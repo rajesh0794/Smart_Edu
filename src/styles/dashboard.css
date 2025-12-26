@@ -81,8 +81,6 @@
   box-shadow: var(--shadow-sm);
   min-height: 360px;
 }
-
-/* small sparkline / chart placeholder */
 .chart-box {
   height: 140px;
   border-radius: 12px;

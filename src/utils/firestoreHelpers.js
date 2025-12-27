@@ -1,5 +1,3 @@
-// src/utils/firestoreHelpers.js
-// Lightweight wrappers around Firestore methods used in UI code.
 
 import {
   collection,
@@ -46,7 +44,7 @@ export const fetchCollection = async (collectionName, filters = []) => {
 };
 
 /**
- * Add document to collection (auto id)
+ * Add do
  * @param {string} collectionName
  * @param {Object} data
  */

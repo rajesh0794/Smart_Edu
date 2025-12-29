@@ -1,8 +1,3 @@
-/* src/App.css
-   App-level styles: page layout, containers, utilities.
-   These complement your styles/* files.
-*/
-
 :root {
   --brand-green: #16a34a;
   --muted: #6b7280;
@@ -13,7 +8,6 @@
   --max-width: 1180px;
 }
 
-/* App shell */
 .app {
   min-height: 100vh;
   display: flex;
@@ -21,8 +15,6 @@
   background: var(--bg);
   color: #0f1724;
 }
-
-/* Main content area (between navbar and footer) */
 .main-content {
   flex: 1;
   padding: 28px 20px;

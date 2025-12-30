@@ -21,8 +21,6 @@
   width: 100%;
   box-sizing: border-box;
 }
-
-/* Reusable container (keeps content centered) */
 .container {
   max-width: var(--max-width);
   margin: 0 auto;

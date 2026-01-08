@@ -1,4 +1,3 @@
-// src/App.js
 import React from "react";
 import AppRouter from "./routes/AppRouter";
 import { AuthProvider } from "./context/AuthContext";

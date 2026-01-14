@@ -1,8 +1,7 @@
 # smart-edu
 SmartEdu: AI-Driven School Management Ecosystem# smart-edu
 SmartEdu: AI-Driven School Management Ecosystem# smart-edu
-SmartEdu: AI-Driven School Management Ecosystem# smart-edu
-SmartEdu: AI-Driven School Management EcosystemSmartEdu: AI-Driven School Management EcosystemSmartEdu: AI-Driven School Management Ecosystem
+SmartEdu: AI-ven School Management Ecosystem
 📌 Project Overview
 SmartEdu is a next-generation school management platform designed for the 2026 academic landscape. Unlike traditional systems that only store data, SmartEdu uses Predictive Analytics and Agentic AI to transform school management data into actionable insights for students, teachers, and parents.
 🚀 Key Features (2026 Edition)

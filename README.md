@@ -14,7 +14,7 @@ Backend: Node.js with Express or Python (Django/FastAPI)
 Database: PostgreSQL (Relational Data) & MongoDB (Unstructured student logs)
 AI Engine: Gemini 3 Pro API (for reasoning and automated reporting)
 Hosting: AWS / Google Cloud Platform
-📂 Project Structure
+Project Structure
 text
 ├── src/
 │   ├── api/            # Backend logic & AI routes

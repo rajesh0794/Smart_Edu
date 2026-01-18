@@ -12,18 +12,9 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
       </div>
     );
   }
-
-  // 1. If user is not logged in, redirect to Login page
   if (!user) {
     return <Navigate to="/login" replace />;
   }
-
-  // 2. If user is logged in but doesn't have the right role (e.g., Parent trying to see Admin)
-  if (allowedRoles && !allowedRoles.includes(role)) {
-    return <Navigate to="/unauthorized" replace />;
-  }
-
-  // 3. If everything is good, render the page
   return children;
 };
 

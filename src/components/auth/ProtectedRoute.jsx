@@ -1,7 +1,5 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-
-// FIXED PATH: Go up 2 levels (../../) to find 'hooks'
 import { useAuth } from '../../hooks/useAuth';
 
 const ProtectedRoute = ({ children, allowedRoles }) => {

@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'; // Import useNavigate
 import './footer.css';
 
 const Footer = () => {
-  // --- STATE & NAVIGATION ---
   const [emailInput, setEmailInput] = useState('');
   const navigate = useNavigate();
 

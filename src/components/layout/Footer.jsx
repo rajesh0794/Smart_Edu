@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // Import useNavigate
+import { Link, useNavigate } from 'react-router-dom'; 
 import './footer.css';
 
 const Footer = () => {
@@ -8,7 +8,6 @@ const Footer = () => {
   const SUPPORT_PDF_LINK = "/assets/support-documents.pdf";
   const handleSubscribe = () => {
     if (emailInput) {
-      // Redirect to contact page and pass the email in 'state'
       navigate('/contact', { state: { emailFromFooter: emailInput } });
       setEmailInput(''); // Clear input after sending
     }

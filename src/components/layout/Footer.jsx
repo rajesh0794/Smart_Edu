@@ -5,11 +5,7 @@ import './footer.css';
 const Footer = () => {
   const [emailInput, setEmailInput] = useState('');
   const navigate = useNavigate();
-
-  // --- CONFIGURATION ---
   const SUPPORT_PDF_LINK = "/assets/support-documents.pdf";
-
-  // Function to handle the subscribe button click
   const handleSubscribe = () => {
     if (emailInput) {
       // Redirect to contact page and pass the email in 'state'

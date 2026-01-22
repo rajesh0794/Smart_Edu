@@ -9,15 +9,13 @@ const Footer = () => {
   const handleSubscribe = () => {
     if (emailInput) {
       navigate('/contact', { state: { emailFromFooter: emailInput } });
-      setEmailInput(''); // Clear input after sending
+      setEmailInput(''); 
     }
   };
 
   return (
     <footer className="footer-container">
       <div className="footer-content">
-        
-        {/* Column 1: Brand & Socials */}
         <div className="footer-column brand-column">
           <div className="footer-logo">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -40,8 +38,6 @@ const Footer = () => {
             <a href="#!" aria-label="YouTube" className="social-icon">▶️</a>
           </div>
         </div>
-
-        {/* Column 2: School Info */}
         <div className="footer-column">
           <h4>School-info</h4>
           <ul>
@@ -52,8 +48,6 @@ const Footer = () => {
             <li><Link to="/contact">Email & Phone Numbers</Link></li>
           </ul>
         </div>
-
-        {/* Column 3: Support */}
         <div className="footer-column">
           <h4>Support</h4>
           <ul>

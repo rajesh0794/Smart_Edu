@@ -59,8 +59,6 @@ const Footer = () => {
             <li><a href={SUPPORT_PDF_LINK} download="SmartEdu-SupportCenter.pdf">Support Center</a></li>
           </ul>
         </div>
-
-        {/* Column 4: Newsletter */}
         <div className="footer-column newsletter-column">
           <h4>Stay up to date</h4>
           <div className="input-group">

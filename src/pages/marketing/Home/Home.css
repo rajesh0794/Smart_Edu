@@ -1,0 +1,309 @@
+/* =========================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================= */
+:root {
+  /* --- Brand Colors (Green Theme) --- */
+  --primary-color: #4CAF4F;      /* Green */
+  --primary-dark: #388E3C;       /* Darker Green */
+  --accent-yellow: #FFC107;      /* Gold */
+  --accent-hover: #ffdb4f;       
+  
+  /* --- Neutrals --- */
+  --text-main: #2D3748;          
+  --text-body: #4A5568;          
+  --bg-light: #F0FDF4;           
+  --white: #FFFFFF;
+  
+  /* --- Spacing & Effects --- */
+  --section-padding: 5rem 2rem;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --hover-shadow: 0 10px 15px -3px rgba(76, 175, 80, 0.2), 0 4px 6px -2px rgba(76, 175, 80, 0.1);
+  --radius-card: 16px;
+  --radius-btn: 50px;
+}
+
+body {
+  margin: 0;
+  /* UPDATED: Font Style is 'Inter' */
+  font-family: 'Inter', sans-serif; 
+  color: var(--text-body);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  /* Keeping headings Inter as well for consistency, or use Poppins if you prefer contrast */
+  font-family: 'Inter', sans-serif;
+  color: var(--primary-dark);
+  font-weight: 800;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* =========================================
+   2. HERO SECTION (Top Banner)
+   ========================================= */
+.hero-section {
+  position: relative;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  color: var(--white);
+  
+  background: linear-gradient(
+      rgba(76, 175, 79, 0.9),  
+      rgba(46, 125, 50, 0.85)  
+    ),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1920&auto=format&fit=crop'); 
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  color: var(--white);
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  color: var(--accent-yellow);
+  position: relative;
+  display: inline-block;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  bottom: 5px;
+  left: 0;
+  background-color: rgba(255, 193, 7, 0.4);
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.hero-subtext {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin-bottom: 2.5rem;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+/* =========================================
+   3. BUTTONS (CTA)
+   ========================================= */
+.cta-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: var(--accent-yellow);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.cta-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 193, 7, 0.5);
+}
+
+/* =========================================
+   4. GENERAL SECTIONS
+   ========================================= */
+.section-box {
+  padding: var(--section-padding);
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-box h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark);
+  position: relative;
+  display: inline-block;
+}
+
+.section-box h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: var(--primary-color);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.section-box p {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   5. LIST SECTIONS (Points & Sub-points)
+   ========================================= */
+.list-section {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+
+.list-section li {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  border: 1px solid #eee;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  /* UPDATED: Points Font Size */
+  font-size: 20px; 
+  font-family: 'Inter', sans-serif;
+}
+
+.list-section li:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--primary-color);
+}
+
+.list-section li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background-color: var(--primary-color);
+}
+
+/* UPDATED: Sub-points (Headings inside list) Font Size */
+.list-section li strong {
+  display: block;
+  font-size: 23px; /* Sub-points size */
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   6. SPLIT SECTIONS (Principal & Achievements)
+   ========================================= */
+.principal-section {
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  text-align: left;
+  border-radius: 30px;
+  margin: 4rem auto;
+}
+
+.achievement-section {
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse; 
+  justify-content: center;
+  gap: 4rem;
+  text-align: left;
+  margin: 4rem auto;
+}
+
+.principal-avatar {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--white);
+  box-shadow: var(--card-shadow);
+}
+
+.achievement-icon {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+}
+
+.principal-text h2::after, 
+.achievement-section h2::after {
+  margin: 10px 0 0 0; 
+  background: var(--primary-color);
+}
+
+/* =========================================
+   7. ADMISSION CTA (Bottom Banner)
+   ========================================= */
+.cta-section {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 6rem 2rem;
+  text-align: center;
+  margin-top: 4rem;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 0%, transparent 20%);
+}
+
+.cta-section h2 {
+  color: var(--white);
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.cta-section h2::after {
+  background: var(--white); 
+}
+
+.cta-section .cta-btn {
+  background-color: var(--white);
+  color: var(--primary-dark);
+}
+
+.cta-section .cta-btn:hover {
+  background-color: var(--accent-yellow);
+  color: var(--text-main);
+}
+
+/* =========================================
+   8. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .hero-section h1 { font-size: 2.5rem; }
+  
+  .principal-section,
+  .achievement-section {
+    flex-direction: column; 
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+  
+  .principal-text h2::after, 
+  .achievement-section h2::after {
+    margin: 10px auto 0;
+  }
+
+  .list-section {
+    grid-template-columns: 1fr; 
+  }
+}

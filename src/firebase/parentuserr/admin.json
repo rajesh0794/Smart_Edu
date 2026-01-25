@@ -1,0 +1,16 @@
+[
+  { 
+    "email": "rajesh.in1209@gmail.com", 
+    "password": "ADMIN123", 
+    "name": "Super Admin", 
+    "role": "admin",
+    "std": "N/A"
+  },
+  { 
+    "email": "principal@smartedu.com", 
+    "password": "PRINCIPAL123", 
+    "name": "Dr. Ramesh Gupta", 
+    "role": "principal",
+    "std": "N/A"
+  }
+]

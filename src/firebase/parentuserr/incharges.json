@@ -1,0 +1,82 @@
+[
+  {
+    "email": "anitha@smartedu.com",
+    "password": "A9#tH!2mX@8q",
+    "name": "Mrs. Anitha",
+    "role": "teacher",
+    "std": "1st",
+    "Subject": "English"
+  },
+  {
+    "email": "lakshmi@smartedu.com",
+    "password": "L@7K!9sM2#Xp",
+    "name": "Mrs. Lakshmi",
+    "role": "teacher",
+    "std": "2nd",
+    "Subject": "First language"
+  },
+  {
+    "email": "suresh.gupta@smartedu.com",
+    "password": "S#8uR!5eH@X9",
+    "name": "Mr. Suresh Gupta",
+    "role": "teacher",
+    "std": "3rd",
+    "Subject": "Social Studies"
+  },
+  {
+    "email": "ananya.reddy@smartedu.com",
+    "password": "A@N9y#2R!X8d",
+    "name": "Mrs. Ananya Reddy",
+    "role": "teacher",
+    "std": "4th",
+    "Subject": "Science"
+  },
+  {
+    "email": "aadhira@smartedu.com",
+    "password": "A!9D@H2R#X8a",
+    "name": "Mrs. Aadhira",
+    "role": "teacher",
+    "std": "5th",
+    "Subject": "Maths"
+  },
+  {
+    "email": "padma@smartedu.com",
+    "password": "P@8D!M#2aX9",
+    "name": "Mrs. Padma",
+    "role": "teacher",
+    "std": "6th",
+    "Subject": "Physics"
+  },
+  {
+    "email": "agastya@smartedu.com",
+    "password": "A!9G@S2T#X8y",
+    "name": "Mr. Agastya",
+    "role": "teacher",
+    "std": "7th",
+    "Subject": "Faculty"
+  },
+  {
+    "email": "prasad.rao@smartedu.com",
+    "password": "P@9R!2A#S8dX",
+    "name": "Mr. Prasad Rao",
+    "role": "teacher",
+    "std": "8th",
+    "Subject": "Biology"
+  },
+  {
+    "email": "suraj.dev@smartedu.com",
+    "password": "S!9U@2R#J8dX",
+    "name": "Mr. Suraj Dev",
+    "role": "teacher",
+    "std": "9th",
+    "Subject": "Faculty"
+  },
+  {
+    "email": "m.durga@smartedu.com",
+    "password": "D@9U!2R#G8aX",
+    "name": "Mrs. M Durga",
+    "role": "teacher",
+    "std": "10th",
+    "Subject": "Maths"
+  }
+]

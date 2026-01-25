@@ -1,0 +1,90 @@
+/* src/App.css
+   App-level styles: page layout, containers, utilities.
+   These complement your styles/* files.
+*/
+
+:root {
+  --brand-green: #16a34a;
+  --muted: #6b7280;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 16px rgba(12, 46, 26, 0.06);
+  --max-width: 1180px;
+}
+
+/* App shell */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: #0f1724;
+}
+
+/* Main content area (between navbar and footer) */
+.main-content {
+  flex: 1;
+  padding: 28px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Reusable container (keeps content centered) */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Small helpers */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Link styles */
+a {
+  color: var(--brand-green);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Page headings */
+.page-title {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+  color: #05281e;
+  font-weight: 700;
+}
+.page-subtitle {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  border: 1px solid rgba(7, 14, 32, 0.03);
+}
+
+/* Footer spacing override (if footer uses .site-footer) */
+.site-footer {
+  margin-top: 18px;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .main-content {
+    padding: 18px 12px;
+  }
+  .page-title {
+    font-size: 1.3rem;
+  }
+}

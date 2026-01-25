@@ -1,0 +1,331 @@
+/* =========================================
+   1. GLOBAL & VARS
+   ========================================= */
+:root {
+  --green-gradient: linear-gradient(90deg, #bbf7d0 0%, #86efac 100%);
+  --bg-beige: #F9EBC8;
+  --bg-grey: #EEEEEE;
+  --bg-cream: #FFFDF5;
+  --bg-purple: #EFE6FA;
+  --bg-light-green: #DFF5CE;
+  --primary-green: #228B22;
+  --text-dark: #333;
+  --font-main: 'Inter', sans-serif;
+}
+
+.awards-page {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+}
+
+/* Helper Classes */
+.text-center { text-align: center; }
+.text-white { color: #fff; }
+.green-text { color: var(--primary-green); font-size: 0.95rem; line-height: 1.6; }
+
+.section-container { 
+  padding: 60px 20px; 
+  width: 100%; 
+}
+
+.content-wrapper { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+}
+
+/* Backgrounds */
+.bg-white { background-color: #fff; }
+.bg-beige { background-color: var(--bg-beige); }
+.bg-grey { background-color: var(--bg-grey); }
+.bg-cream { background-color: var(--bg-cream); }
+.bg-purple { background-color: var(--bg-purple); }
+.bg-light-green { background-color: var(--bg-light-green); }
+
+/* =========================================
+   2. HERO SECTION
+   ========================================= */
+.awards-hero {
+  background: var(--green-gradient);
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  line-height: 1.2;
+}
+
+.black-pill-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.black-pill-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   3. SECTIONS TYPOGRAPHY
+   ========================================= */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.section-desc {
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  font-weight: 500;
+}
+
+/* Split Layout (Text Left / Image Right) */
+.split-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.text-side { flex: 1; }
+.img-side { flex: 1; display: flex; justify-content: center; }
+
+/* =========================================
+   4. LIST STYLES
+   ========================================= */
+.award-list { list-style: none; padding: 0; }
+.award-list li {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Default Bullet (Black) */
+.award-list li::before {
+  content: "•";
+  color: var(--text-dark); 
+  font-weight: bold;
+  display: inline-block; 
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* Green Text Lists (Sports & Leadership) */
+.award-list.green-bullets li,
+.green-text li {
+  color: var(--primary-green);
+  font-weight: 500;
+}
+.award-list.green-bullets li::before {
+  color: var(--primary-green);
+}
+
+/* Center List (Sports Section) */
+.award-list-center {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.award-list-center li { 
+  margin-bottom: 12px;
+  color: var(--primary-green);
+  font-weight: 500;
+}
+.award-list-center li::before {
+  content: "•";
+  color: var(--primary-green);
+  margin-right: 8px;
+}
+
+/* =========================================
+   5. CARDS & GRID LAYOUTS
+   ========================================= */
+
+/* --- SHARED AVATAR STYLES --- */
+/* This creates the white circle BEHIND the image */
+.avatar-wrapper-white {
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin-bottom: 15px; /* Space between circle and text */
+}
+
+/* --- 10TH ACADEMIC (Top 3) --- */
+.winners-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+  justify-items: center;
+}
+.winner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.avatar.silhouette {
+  width: 120px; 
+  height: 120px;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+.rank-badge {
+  background-color: #000;
+  color: #fff;
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* --- SPORTS AWARDS (Grid of 6) --- */
+.winners-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+  width: 100%;
+}
+
+.winner-card-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The white circle container for Sports */
+.winner-card-mini .avatar-wrapper-white {
+  width: 110px;
+  height: 110px;
+}
+
+/* The image inside */
+.avatar-circle-mini {
+  width: 60px; /* Smaller image inside big white circle */
+  height: 60px;
+  opacity: 0.5;
+  object-fit: contain;
+}
+
+/* Text Styling for Sports */
+.winner-card-mini h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #000;
+}
+.winner-card-mini p {
+  font-size: 0.9rem;
+  margin: 5px 0 0 0;
+  color: #000;
+}
+
+/* --- LEADERSHIP & EFFORT (LARGE SINGLE) --- */
+.winner-circle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Large white circle container */
+.winner-circle-card .avatar-wrapper-white {
+  width: 250px;
+  height: 250px;
+  margin-bottom: 20px;
+}
+
+.avatar-circle {
+  width: 140px;
+  height: 140px;
+  opacity: 0.6;
+  object-fit: contain;
+}
+
+.winner-circle-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+.winner-circle-card p {
+  font-size: 1rem;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* --- ATTENDANCE (Grid of 2) --- */
+.winners-grid-2 {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  margin-top: 40px;
+}
+.winner-card-simple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.winner-card-simple .avatar-wrapper-white {
+  width: 150px;
+  height: 150px;
+}
+.avatar-circle-small {
+  width: 80px; height: 80px;
+  opacity: 0.5;
+}
+.winner-card-simple h3 {
+  font-size: 1.1rem; font-weight: 700; margin: 0;
+}
+
+.feature-img {
+  max-width: 100%; height: auto;
+}
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 1024px) {
+  .winners-grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  
+  .split-layout {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .winners-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .winners-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .winners-grid-2 {
+    flex-direction: column;
+    gap: 40px;
+  }
+}

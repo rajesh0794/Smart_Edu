@@ -1,0 +1,151 @@
+/* src/components/ui/ui.css */
+
+/* --- BUTTON COMPONENT --- */
+.ui-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Primary: Solid Green */
+.btn-primary {
+  background-color: #4CAF4F;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #388E3C;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Outline: White with Green Border */
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid #4CAF4F;
+  color: #4CAF4F;
+}
+
+.btn-outline:hover {
+  background-color: #4CAF4F;
+  color: white;
+}
+
+/* Disabled State */
+.ui-btn:disabled {
+  background-color: #9CA3AF;
+  border-color: #9CA3AF;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- CARD COMPONENT --- */
+.ui-card {
+  background-color: #FFFFFF;
+  border-radius: 12px; /* Smooth rounded corners */
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F3F4F6;
+  font-family: 'Inter', sans-serif;
+  transition: box-shadow 0.3s ease;
+}
+
+.ui-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* --- SECTION HEADING COMPONENT --- */
+.section-heading {
+  margin-bottom: 2.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.section-heading h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2D3748;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Green Underline Effect */
+.section-heading h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #4CAF4F;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.section-heading p {
+  font-size: 1.1rem;
+  color: #718096;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* Alignment Utilities */
+.align-center { text-align: center; }
+.align-center h2::after { margin-left: auto; margin-right: auto; }
+.align-center p { margin-left: auto; margin-right: auto; }
+
+.align-left { text-align: left; }
+.align-left h2::after { margin-left: 0; }
+
+/* --- STAT TILE COMPONENT --- */
+.stat-tile {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #F0FDF4; /* Very subtle green border */
+  font-family: 'Inter', sans-serif;
+  transition: transform 0.2s;
+}
+
+.stat-tile:hover {
+  transform: translateY(-3px);
+  border-color: #4CAF4F;
+}
+
+.stat-icon-wrapper {
+  background-color: #F0FDF4; /* Light Green Bg */
+  color: #4CAF4F; /* Green Icon */
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2D3748;
+  line-height: 1;
+}
+
+.stat-label {
+  color: #718096;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 4px;
+}

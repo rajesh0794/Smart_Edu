@@ -1,0 +1,65 @@
+/* styles/layout.css
+   Navbar, footer, layout grid and responsive helpers
+*/
+
+/* Top navigation */
+.navbar {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(8,145,92,0.12), rgba(7,126,85,0.06));
+  backdrop-filter: blur(4px);
+  padding: 12px 0;
+  box-shadow: 0 2px 8px rgba(2,6,23,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.navbar .container {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.brand img { width:36px; height:36px; object-fit:contain; }
+.brand .title {
+  font-weight:700;
+  color: #063f2a;
+  letter-spacing: 0.2px;
+  font-size:1.05rem;
+}
+
+/* Main layout: optional sidebar + content */
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  padding: 28px 0;
+}
+
+/* For marketing pages without sidebar */
+.content {
+  padding-top: 12px;
+  padding-bottom: 40px;
+}
+
+/* Footer */
+.site-footer {
+  background: #0f1724;
+  color: #cbd5e1;
+  padding: 36px 0;
+}
+.site-footer .container {
+  display:flex;
+  gap:20px;
+  justify-content: space-between;
+  flex-wrap:wrap;
+}
+.site-footer a { color: #94a3b8; }
+
+/* Responsive tweaks */
+@media (max-width: 960px) {
+  .app-layout { grid-template-columns: 1fr; padding: 12px 0; }
+}

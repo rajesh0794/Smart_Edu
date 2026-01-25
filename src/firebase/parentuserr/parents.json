@@ -1,0 +1,352 @@
+[
+  {
+    "name": "Sai Kiran",
+    "std": "1st",
+    "email": "student1524@smart.edu.in",
+    "dob": "15-08-2009",
+    "incharge": "Mrs.Anitha"
+  },
+  {
+    "name": "Anusha",
+    "std": "1st",
+    "email": "student1525@smart.edu.in",
+    "dob": "28-05-2008",
+    "incharge": "Mrs.Anitha"
+  },
+  {
+    "name": "Dinesh",
+    "std": "1st",
+    "email": "student1526@smart.edu.in",
+    "dob": "10-11-2007",
+    "incharge": "Mrs.Anitha"
+  },
+  {
+    "name": "Manoj",
+    "std": "1st",
+    "email": "student1527@smart.edu.in",
+    "dob": "22-02-2006",
+    "incharge": "Mrs.Anitha"
+  },
+  {
+    "name": "Pavan Kumar",
+    "std": "1st",
+    "email": "student1528@smart.edu.in",
+    "dob": "05-09-2005",
+    "incharge": "Mrs.Anitha"
+  },
+  {
+    "name": "Sana Fatima",
+    "std": "2nd",
+    "email": "student1529@smart.edu.in",
+    "dob": "19-12-2008",
+    "incharge": "Mrs.Lakshmi"
+  },
+  {
+    "name": "John Mathew",
+    "std": "2nd",
+    "email": "student1530@smart.edu.in",
+    "dob": "14-03-2007",
+    "incharge": "Mrs.Lakshmi"
+  },
+  {
+    "name": "Lakshmi Priya",
+    "std": "2nd",
+    "email": "student1531@smart.edu.in",
+    "dob": "07-07-2009",
+    "incharge": "Mrs.Lakshmi"
+  },
+  {
+    "name": "Omar Siddiq",
+    "std": "2nd",
+    "email": "student1532@smart.edu.in",
+    "dob": "30-01-2006",
+    "incharge": "Mrs.Lakshmi"
+  },
+  {
+    "name": "Nithya Devi",
+    "std": "2nd",
+    "email": "student1533@smart.edu.in",
+    "dob": "11-04-2005",
+    "incharge": "Mrs.Lakshmi"
+  },
+  {
+    "name": "Fathima Noor",
+    "std": "3rd",
+    "email": "student1534@smart.edu.in",
+    "dob": "14-07-2008",
+    "incharge": "Mr.Suresh Gupta"
+  },
+  {
+    "name": "Samuel Thomas",
+    "std": "3rd",
+    "email": "student1535@smart.edu.in",
+    "dob": "09-02-2007",
+    "incharge": "Mr.Suresh Gupta"
+  },
+  {
+    "name": "Haripriya",
+    "std": "3rd",
+    "email": "student1536@smart.edu.in",
+    "dob": "30-10-2009",
+    "incharge": "Mr.Suresh Gupta"
+  },
+  {
+    "name": "Abdul Raheem",
+    "std": "3rd",
+    "email": "student1537@smart.edu.in",
+    "dob": "16-04-2006",
+    "incharge": "Mr.Suresh Gupta"
+  },
+  {
+    "name": "Deepika Rani",
+    "std": "3rd",
+    "email": "student1538@smart.edu.in",
+    "dob": "02-12-2005",
+    "incharge": "Mr.Suresh Gupta"
+  },
+  {
+    "name": "Padma",
+    "std": "4th",
+    "email": "student1539@smart.edu.in",
+    "dob": "10-4-2009",
+    "incharge": "Mrs.Ananya Reddy"
+  },
+  {
+    "name": "Sravani",
+    "std": "4th",
+    "email": "student1540@smart.edu.in",
+    "dob": "28-09-2010",
+    "incharge": "Mrs.Ananya Reddy"
+  },
+  {
+    "name": "Anusha",
+    "std": "4th",
+    "email": "student1541@smart.edu.in",
+    "dob": "02-03-2009",
+    "incharge": "Mrs.Ananya Reddy"
+  },
+  {
+    "name": "Noorjahan",
+    "std": "4th",
+    "email": "student1542@smart.edu.in",
+    "dob": "19-08-2006",
+    "incharge": "Mrs.Ananya Reddy"
+  },
+  {
+    "name": "Noorjahan",
+    "std": "4th",
+    "email": "student1543@smart.edu.in",
+    "dob": "01-10-2009",
+    "incharge": "Mrs.Ananya Reddy"
+  },
+  {
+    "name": "Mahesh",
+    "std": "5th",
+    "email": "student1544@smart.edu.in",
+    "dob": "06-04-2008",
+    "incharge": "Mrs. Aadhira"
+  },
+  {
+    "name": "Shaik Rahman",
+    "std": "5th",
+    "email": "student1545@smart.edu.in",
+    "dob": "16-06-2007",
+    "incharge": "Mrs. Aadhira"
+  },
+  {
+    "name": "Sultana",
+    "std": "5th",
+    "email": "student1546@smart.edu.in",
+    "dob": "01-03-2008",
+    "incharge": "Mrs. Aadhira"
+  },
+  {
+    "name": "Abdul Sameer",
+    "std": "5th",
+    "email": "student1547@smart.edu.in",
+    "dob": "28-01-2007",
+    "incharge": "Mrs. Aadhira"
+  },
+  {
+    "name": "Syed Imran",
+    "std": "5th",
+    "email": "student1548@smart.edu.in",
+    "dob": "7-6-2008",
+    "incharge": "Mrs. Aadhira"
+  },
+  {
+    "name": "Padma",
+    "std": "6th",
+    "email": "student1549@smart.edu.in",
+    "dob": "02-08-2009",
+    "incharge": "Mrs. Padma"
+  },
+  {
+    "name": "Sultana",
+    "std": "6th",
+    "email": "student1550@smart.edu.in",
+    "dob": "13-12-2008",
+    "incharge": "Mrs. Padma"
+  },
+  {
+    "name": "Anitha Rani",
+    "std": "6th",
+    "email": "student1551@smart.edu.in",
+    "dob": "10-12-2005",
+    "incharge": "Mrs. Padma"
+  },
+  {
+    "name": "Yesu Das",
+    "std": "6th",
+    "email": "student1552@smart.edu.in",
+    "dob": "19-09-2007",
+    "incharge": "Mrs. Padma"
+  },
+  {
+    "name": "Abdul Sameer",
+    "std": "6th",
+    "email": "student1553@smart.edu.in",
+    "dob": "03-11-2010",
+    "incharge": "Mrs. Padma"
+  },
+  {
+    "name": "Abdul Sameer",
+    "std": "7th",
+    "email": "student1554@smart.edu.in",
+    "dob": "18-7-2006",
+    "incharge": "Mr. Agastya"
+  },
+  {
+    "name": "Mahesh",
+    "std": "7th",
+    "email": "student1555@smart.edu.in",
+    "dob": "13-10-2010",
+    "incharge": "Mr. Agastya"
+  },
+  {
+    "name": "Anitha Rani",
+    "std": "7th",
+    "email": "student1556@smart.edu.in",
+    "dob": "03-04-2009",
+    "incharge": "Mr. Agastya"
+  },
+  {
+    "name": "Yesu Das",
+    "std": "7th",
+    "email": "student1557@smart.edu.in",
+    "dob": "27-10-2007",
+    "incharge": "Mr. Agastya"
+  },
+  {
+    "name": "Anusha",
+    "std": "7th",
+    "email": "student1558@smart.edu.in",
+    "dob": "21-12-2007",
+    "incharge": "Mr. Agastya"
+  },
+  {
+    "name": "Ravi",
+    "std": "8th",
+    "email": "student1559@smart.edu.in",
+    "dob": "4-6-2009",
+    "incharge": "Mr. Prasad Rao"
+  },
+  {
+    "name": "Anusha",
+    "std": "8th",
+    "email": "student1560@smart.edu.in",
+    "dob": "01-01-2006",
+    "incharge": "Mr. Prasad Rao"
+  },
+  {
+    "name": "Abdul Sameer",
+    "std": "8th",
+    "email": "student1561@smart.edu.in",
+    "dob": "7-12-2006",
+    "incharge": "Mr. Prasad Rao"
+  },
+  {
+    "name": "Naresh",
+    "std": "8th",
+    "email": "student1562@smart.edu.in",
+    "dob": "05-07-2007",
+    "incharge": "Mr. Prasad Rao"
+  },
+  {
+    "name": "Ravi",
+    "std": "8th",
+    "email": "student1563@smart.edu.in",
+    "dob": "02-03-2010",
+    "incharge": "Mr. Prasad Rao"
+  },
+  {
+    "name": "Lakshmi",
+    "std": "9th",
+    "email": "student1564@smart.edu.in",
+    "dob": "18-08-2005",
+    "incharge": "Mr.Suraj Dev"
+  },
+  {
+    "name": "Arjun",
+    "std": "9th",
+    "email": "student1565@smart.edu.in",
+    "dob": "11-09-2006",
+    "incharge": "Mr.Suraj Dev"
+  },
+  {
+    "name": "Grace",
+    "std": "9th",
+    "email": "student1566@smart.edu.in",
+    "dob": "27-07-2007",
+    "incharge": "Mr.Suraj Dev"
+  },
+  {
+    "name": "Sreedhar",
+    "std": "9th",
+    "email": "student1567@smart.edu.in",
+    "dob": "27-07-2007",
+    "incharge": "Mr.Suraj Dev"
+  },
+  {
+    "name": "Daniel",
+    "std": "9th",
+    "email": "student1568@smart.edu.in",
+    "dob": "24-10-2005",
+    "incharge": "Mr.Suraj Dev"
+  },
+  {
+    "name": "Gita",
+    "std": "10th",
+    "email": "student1569@smart.edu.in",
+    "dob": "20-01-2008",
+    "incharge": "Mrs. M Durga"
+  },
+  {
+    "name": "Fatima",
+    "std": "10th",
+    "email": "student1570@smart.edu.in",
+    "dob": "26-02-2009",
+    "incharge": "Mrs. M Durga"
+  },
+  {
+    "name": "Anita",
+    "std": "10th",
+    "email": "student1571@smart.edu.in",
+    "dob": "16-06-2009",
+    "incharge": "Mrs. M Durga"
+  },
+  {
+    "name": "Kavya",
+    "std": "10th",
+    "email": "student1572@smart.edu.in",
+    "dob": "14-05-2008",
+    "incharge": "Mrs. M Durga"
+  },
+  {
+    "name": "Mary",
+    "std": "10th",
+    "email": "student1573@smart.edu.in",
+    "dob": "07-08-2005",
+    "incharge": "Mrs. M Durga"
+  }
+]

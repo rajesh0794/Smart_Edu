@@ -1,0 +1,108 @@
+/* =========================================
+   1. GLOBAL & VARS
+   ========================================= */
+:root {
+  /* Matching the green gradient from your screenshots */
+  --green-gradient: linear-gradient(90deg, #bbf7d0 0%, #86efac 100%);
+  --primary-green: #228B22;
+  --text-dark: #333;
+  --text-grey: #666;
+  --font-main: 'Inter', sans-serif;
+}
+
+.gallery-page {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  min-height: 100vh; /* Ensure footer stays at bottom on empty pages */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Helper Classes */
+.text-center { text-align: center; }
+.text-white { color: #fff; }
+
+/* =========================================
+   2. HERO SECTION
+   (Reused style for consistency across marketing pages)
+   ========================================= */
+.gallery-hero {
+  background: var(--green-gradient);
+  padding: 100px 20px;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.black-pill-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.black-pill-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   3. PLACEHOLDER SECTION
+   (Specific styles for the "Coming Soon" state in image_4.png)
+   ========================================= */
+.gallery-placeholder-section {
+  flex: 1; /* Takes available space to push footer down */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px;
+  background-color: #fff;
+}
+
+.placeholder-content {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.placeholder-silhouette {
+  width: 150px;
+  height: 150px;
+  opacity: 0.5; /* Matches the grey look in the screenshot */
+  margin-bottom: 30px;
+}
+
+.placeholder-text {
+  font-size: 1.1rem;
+  color: var(--text-grey);
+  line-height: 1.6;
+  max-width: 80%;
+}
+
+/* =========================================
+   4. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .gallery-placeholder-section {
+    padding: 80px 20px;
+  }
+  
+  .placeholder-text {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+}

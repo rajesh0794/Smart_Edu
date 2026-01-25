@@ -1,0 +1,152 @@
+/* src/components/layout/footer.css */
+
+.footer-container {
+  background-color: #1F2937; /* Dark Slate / Blue-Gray */
+  color: #E5E7EB; /* Light Grey text */
+  padding: 4rem 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr; /* Brand gets more space */
+  gap: 3rem;
+}
+
+/* --- Brand Column --- */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo span {
+  color: #4CAF4F; /* SmartEdu Green */
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.copyright-text p {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: #9CA3AF;
+  line-height: 1.5;
+}
+
+.tagline {
+  color: #D1D5DB !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-icon {
+  background: rgba(255, 255, 255, 0.1);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.social-icon:hover {
+  background: #4CAF4F;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* --- Links Columns --- */
+.footer-column h4 {
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-column a {
+  color: #9CA3AF; /* Muted text color */
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #4CAF4F; /* Green hover */
+}
+
+/* --- Newsletter Column --- */
+.input-group {
+  display: flex;
+  background-color: #374151; /* Lighter gray for input */
+  border-radius: 6px;
+  padding: 4px;
+  margin-top: 0.5rem;
+}
+
+.input-group input {
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px 12px;
+  width: 100%;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.input-group input::placeholder {
+  color: #9CA3AF;
+}
+
+.input-group button {
+  background: transparent;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 0 12px;
+  transition: color 0.2s;
+}
+
+.input-group button:hover {
+  color: #4CAF4F;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr; /* 2 columns tablet */
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-content {
+    grid-template-columns: 1fr; /* Stack on mobile */
+  }
+  
+  .footer-column {
+    text-align: left;
+  }
+}

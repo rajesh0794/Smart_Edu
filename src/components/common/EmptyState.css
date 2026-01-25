@@ -1,0 +1,22 @@
+.empty-container {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  font-size: 1.3rem;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 0.95rem;
+  color: #6b7280;
+}

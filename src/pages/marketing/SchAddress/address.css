@@ -1,0 +1,167 @@
+/* =========================================
+   1. GLOBAL & VARS
+   ========================================= */
+:root {
+  --bg-hero-green: #a7f3d0; 
+  --text-dark-green: #1a5d1a;
+  --primary-green: #4CAF4F;
+  --bg-grey: #f5f5f5;
+  --white: #ffffff;
+  --text-dark: #333;
+  --font-main: 'Inter', sans-serif;
+}
+
+.address-page {
+  font-family: var(--font-main);
+  background-color: var(--bg-grey);
+  color: var(--text-dark);
+}
+
+.text-center { text-align: center; }
+.text-dark-green { color: var(--text-dark-green); }
+
+/* =========================================
+   2. HERO SECTION
+   ========================================= */
+.address-hero {
+  background-color: var(--bg-hero-green);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #000;
+  margin: 0;
+}
+
+/* =========================================
+   3. ADDRESS CARD LAYOUT
+   ========================================= */
+.address-main-section {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.address-card {
+  display: flex;
+  background: var(--white);
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  min-height: 500px;
+}
+
+/* --- LEFT SIDE: MAP --- */
+.map-container {
+  flex: 1.2; /* Takes slightly more space than info */
+  position: relative;
+  background: #eee;
+}
+
+/* --- RIGHT SIDE: INFO --- */
+.info-container {
+  flex: 1;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.school-branding {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.school-branding h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin: 0;
+}
+
+.official-details {
+  width: 100%;
+}
+
+.legal-text {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.divider {
+  height: 1px;
+  width: 60%;
+  background-color: #eee;
+  margin: 20px auto;
+}
+
+.contact-details p {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.contact-details strong {
+  color: #000;
+}
+
+/* =========================================
+   4. BUTTON STYLING (For Anchor Tag)
+   ========================================= */
+.direction-btn {
+  margin-top: 30px;
+  background-color: #000;
+  color: var(--white);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  
+  /* Critical styles for <a> tag to look like button */
+  text-decoration: none;
+  display: inline-block;
+}
+
+.direction-btn:hover {
+  transform: scale(1.05);
+  background-color: var(--primary-green);
+  color: #fff;
+}
+
+/* =========================================
+   5. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 900px) {
+  .address-card {
+    flex-direction: column;
+  }
+
+  .map-container {
+    height: 300px; /* Specific height for mobile map */
+    flex: none;
+  }
+
+  .info-container {
+    padding: 40px 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+}

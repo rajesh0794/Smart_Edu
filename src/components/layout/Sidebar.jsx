@@ -42,8 +42,6 @@ const Sidebar = ({ role }) => {
         <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', opacity: 0.7, marginBottom: '10px' }}>
           {role} Menu
         </div>
-        
-        {/* Admin Links */}
         {role === 'admin' && (
           <>
             <Link to="/admin" style={navItemStyle}>📊 Dashboard</Link>
@@ -51,8 +49,6 @@ const Sidebar = ({ role }) => {
             <Link to="/admin/announcements" style={navItemStyle}>📢 Announcements</Link>
           </>
         )}
-
-        {/* Principal Links */}
         {role === 'principal' && (
           <>
             <Link to="/principal" style={navItemStyle}>🏫 Overview</Link>
@@ -60,8 +56,6 @@ const Sidebar = ({ role }) => {
             <Link to="/principal/reports" style={navItemStyle}>📈 Reports</Link>
           </>
         )}
-
-        {/* Parent Links */}
         {role === 'parent' && (
           <>
             <Link to="/parent" style={navItemStyle}>🏠 My Child</Link>

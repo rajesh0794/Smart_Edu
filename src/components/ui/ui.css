@@ -94,7 +94,7 @@
   align-items: center;
   gap: 1.5rem;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  border: 1px solid #F0FDF4; /* Very subtle green border */
+  border: 1px solid #F0FDF4;
   font-family: 'Inter', sans-serif;
   transition: transform 0.2s;
 }

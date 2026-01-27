@@ -9,7 +9,7 @@ async function clearAuthentication() {
   console.log("🔍 Fetching all users to clear Authentication...");
 
   try {
-    // 1. List all users (up to 1000)
+    // 1. List all users (up to 1000)// 1. List all users (up to 1000)// 1. List all users (up to 1000)
     const listUsersResult = await admin.auth().listUsers(1000);
     const uids = listUsersResult.users.map((user) => user.uid);
 

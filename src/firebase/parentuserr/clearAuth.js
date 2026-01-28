@@ -16,8 +16,6 @@ async function clearAuthentication() {
       console.log("ℹ️ No users found in Authentication.");
       return;
     }
-
-    // 2. Delete the users
     const deleteResult = await admin.auth().deleteUsers(uids);
     
     console.log(`✅ Successfully deleted ${deleteResult.successCount} users.`);

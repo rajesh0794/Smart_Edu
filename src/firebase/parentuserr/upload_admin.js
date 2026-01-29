@@ -20,7 +20,6 @@ async function uploadAdmins() {
 
   for (const user of staffData) {
     try {
-      // 1. Create Authentication User (Login Credentials)
       const userRecord = await auth.createUser({
         email: user.email,
         password: user.password,

@@ -25,8 +25,6 @@ async function uploadAdmins() {
         password: user.password,
         displayName: user.name,
       });
-
-      // 2. Set the Role in MAIN 'users'  (REQUIRED for Login Gatekeeper)
       await db.collection("users").doc(userRecord.uid).set({
         email: user.email,
         name: user.name,

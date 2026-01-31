@@ -2,8 +2,6 @@ const admin = require("firebase-admin");
 const fs = require("fs");
 const csv = require("csv-parser");
 const serviceAccount = require("./serviceAccountKey.json");
-
-// Initialize Firebase
 if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.cert(serviceAccount)

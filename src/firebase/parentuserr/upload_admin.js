@@ -32,12 +32,11 @@ async function uploadAdmins() {
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       });
       if (user.role === 'admin') {
-        // Create document in 'admins' collection
         await db.collection("admins").doc(user.email).set({
           name: user.name,
           email: user.email,
           role: "admin",
-          permissions: ["all"], // Example of admin-specific data
+          permissions: ["all"], 
           phone: "", 
           createdAt: new Date().toISOString()
         });

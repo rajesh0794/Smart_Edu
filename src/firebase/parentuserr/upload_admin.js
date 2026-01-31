@@ -28,11 +28,9 @@ async function uploadAdmins() {
       await db.collection("users").doc(userRecord.uid).set({
         email: user.email,
         name: user.name,
-        role: user.role, // 'admin' or 'principal'
+        role: user.role, 
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       });
-
-      // 3. Create SEPARATE Profile Documents based on Role
       if (user.role === 'admin') {
         // Create document in 'admins' collection
         await db.collection("admins").doc(user.email).set({

@@ -43,12 +43,11 @@ async function uploadAdmins() {
         console.log(`   -> Created Admin Profile in 'admins' collection`);
 
       } else if (user.role === 'principal') {
-        // Create document in 'principals' collection
         await db.collection("principals").doc(user.email).set({
           name: user.name,
           email: user.email,
           role: "principal",
-          qualification: "PhD", // Example of principal-specific data
+          qualification: "PhD",
           message: "Welcome to our school...", 
           createdAt: new Date().toISOString()
         });

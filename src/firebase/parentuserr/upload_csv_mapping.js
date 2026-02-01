@@ -13,9 +13,6 @@ const auth = admin.auth();
 
 async function uploadFromCSV() {
   const results = [];
-
-  // Read the CSV file
-  // 'skipLines: 1' tells it to ignore the first row of commas
   fs.createReadStream("students.csv")
     .pipe(csv({ skipLines: 1 })) 
     .on("data", (data) => results.push(data))
@@ -26,7 +23,7 @@ async function uploadFromCSV() {
       let errorCount = 0;
 
       for (const row of results) {
-        // We trim spaces to be safe
+        // We trim spaces to be safesafesafesafe
         const email = row.parent_email ? row.parent_email.trim() : null;
         const regNo = row.reg_no ? row.reg_no.trim() : null;
         const password = "password123"; // Default password

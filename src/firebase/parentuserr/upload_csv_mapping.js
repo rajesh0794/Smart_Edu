@@ -23,10 +23,10 @@ async function uploadFromCSV() {
       let errorCount = 0;
 
       for (const row of results) {
-        // We trim spaces to be safesafesafesafsafesafesafesaf
+        // We trim spaces to be safesafesafesafsafesafesafesafsafesafesafesafsafesafesafesaf
         const email = row.parent_email ? row.parent_email.trim() : null;
         const regNo = row.reg_no ? row.reg_no.trim() : null;
-        const password = "password123"; // Default password
+        const password = "password123"; // Default passwordpassword
 
         // Validation: Skip if email or regNo is missing
         if (!email || !regNo) {

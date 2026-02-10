@@ -25,7 +25,7 @@ async function uploadFromCSV() {
       for (const row of results) {
         const email = row.parent_email ? row.parent_email.trim() : null;
         const regNo = row.reg_no ? row.reg_no.trim() : null;
-        const password = "password123"; // DefaultDefaultDefault passwordpassword for all parent accounts 
+        const password = "password123"; // DefaultDefaultDefaultDefaultDefaultDefault passwordpassword for all parent accounts 
 
         // Validation: Skip if email or regNo is missing
         if (!email || !regNo) {

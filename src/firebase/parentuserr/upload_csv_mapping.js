@@ -29,7 +29,7 @@ async function uploadFromCSV() {
         const password = "password123"; //  passwordpassword for all parent accounts 
         const password = "password123"; //  passwordpassword for all parent accounts 
 
-        // Validation: Skip if emailemailemailemailemailemailemailemailemail or regNo is missing
+        // Validation: Skip if emailemailemailemailemailemailemailemailemailemailemailemailemailemailemailemailemailemail or regNo is missing
         if (!email || !regNo) {
           continue; 
         }

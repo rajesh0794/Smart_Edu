@@ -26,8 +26,6 @@
 * {
   box-sizing: border-box;
 }
-
-/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;

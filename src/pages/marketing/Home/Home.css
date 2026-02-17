@@ -123,10 +123,6 @@ h1, h2, h3 {
   z-index: -1;
   border-radius: 4px;
 }
-
-/* =========================================
-   3. BUTTONS (CTA)
-   ========================================= */
 .cta-btn {
   display: inline-flex;
   align-items: center;

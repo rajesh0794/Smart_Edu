@@ -178,8 +178,6 @@ h1, h2, h3 {
 .section-box:hover h2 {
   background-position: -200% center;
 }
-
-/* 2. THE UNDERLINE REVEAL */
 .section-box h2::after {
   content: '';
   display: block;

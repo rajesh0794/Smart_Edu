@@ -192,8 +192,6 @@ h1, h2, h3 {
 .section-box:hover h2::after {
   width: 80px;
 }
-
-/* 3. PARAGRAPH FADE & SLIDE */
 .section-box p {
   max-width: 800px;
   margin: 0 auto;

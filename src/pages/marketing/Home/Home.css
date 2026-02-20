@@ -210,10 +210,6 @@ h1, h2, h3 {
   transform: translateY(0);
   color: #111;
 }
-
-/* =========================================
-   5. LIST SECTIONS (Points & Sub-points)
-   ========================================= */
 .list-section {
   list-style: none;
   padding: 0;

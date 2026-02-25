@@ -256,14 +256,6 @@ h1, h2, h3 {
   color: var(--primary-dark);
   margin-bottom: 0.5rem;
 }
-
-/* =========================================
-   6. SPLIT SECTIONS (Principal & Achievements)
-   ========================================= *//* =========================================
-   6. SPLIT SECTIONS (Principal & Achievements)
-   ========================================= */
-   6. SPLIT SECTIONS (Principal & 
- 
 .principal-section {
   background-color: var(--bg-light);
   display: flex;

@@ -327,14 +327,7 @@ h1, h2, h3 {
 .cta-section .cta-btn:hover {
   background-color: var(--accent-yellow);
   color: var(--text-body);
-}
-
-/* =========================================
-   8. RESPONSIVE
-   ========================================= *//* =========================================
-   8. RESPONSIVE
-   ========================================= */
-   
+}   
 @media (max-width: 900px) {
   .principal-section,
   .achievement-section {

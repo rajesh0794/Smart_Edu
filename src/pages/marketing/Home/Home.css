@@ -410,8 +410,6 @@ h1, h2, h3 {
   animation: floatUp linear infinite;
   will-change: transform, opacity;
 }
-
-/* Different bubbles */
 .floating-shapes span:nth-child(1) {
   width: 60px;
   height: 60px;
@@ -468,8 +466,6 @@ h1, h2, h3 {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 15px 30px rgba(76, 175, 80, 0.25);
 }
-
-/* HERO text + CTA reveal (CSS-only fallback if JS animations are disabled) */
 .hero-section h1,
 .hero-subtext,
 .cta-btn {

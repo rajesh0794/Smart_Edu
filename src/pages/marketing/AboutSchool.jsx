@@ -1,4 +1,3 @@
-// AboutSchool.jsx
 import React from "react";
 
 const AboutSchool = () => {

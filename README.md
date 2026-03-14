@@ -69,10 +69,4 @@ PORT=5000
 npm start
 ```
 
-## 📈 Future Roadmap
-
-- **VR Classroom Integration** — Support for immersive learning data tracking.
-- **Blockchain Transcripts** — Secure, unalterable digital certificates and grade sheets.
-- **Edge Computing** — Faster facial recognition processing at the school gate.
-
-ive 2026.*
+## 📈 Future Roadmap6.*

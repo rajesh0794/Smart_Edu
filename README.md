@@ -54,19 +54,3 @@ cd smart-edu
 ```bash
 npm install
 ```
-
-**3. Configure environment variables**
-
-Create a `.env` file in the project root:
-```env
-DB_URL=your_postgresql_url
-GEMINI_API_KEY=your_google_ai_key
-PORT=5000
-```
-
-**4. Run the application**
-```bash
-npm start
-```
-
-## 📈 Future Roadmap6.*

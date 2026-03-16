@@ -34,23 +34,3 @@ SmartEdu is a next-generation school management platform built for the 2026 acad
 ├── public/             # Static assets
 └── tests/              # Unit and integration tests
 ```
-
-## 📋 Data Modules
-
-- **Student Profile** — Academic history, health records, and behavioral logs.
-- **Attendance** — Hourly and daily tracking with automated monthly reporting.
-- **Finance** — Fee structures, payment history, and scholarship management.
-- **LMS Data** — Assignment submissions, quiz scores, and resource downloads.
-
-## ⚙️ Installation & Setup
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/your-org/smart-edu.git
-cd smart-edu
-```
-
-**2. Install dependencies**
-```bash
-npm install
-```

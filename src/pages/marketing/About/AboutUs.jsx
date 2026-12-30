@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../../../components/layout/Navbar';
 import Footer from '../../../components/layout/Footer';
 import AdmissionCTA from '../Home/AdmissionCTA'; 
@@ -25,7 +26,9 @@ const AboutUs = () => {
             "When knowledge guides action, growth and wisdom naturally follow 
             from the teachings of the <span className="bold">Bhagavad Gita</span>."
           </p>
-          <button className="black-btn">Learn More</button>
+          <a href="#why-join" className="black-btn" style={{ display: 'inline-block', textDecoration: 'none' }}>
+            Learn More
+          </a>
         </div>
       </header>
 
@@ -46,7 +49,7 @@ const AboutUs = () => {
             <p>
               Our platform encourages curiosity, discipline, and critical thinking in a supportive 
               environment. Through personalized learning tools and experienced educators, students 
-              build strong academic foundations for real-world challenges. <span className="link-text">SmartEdu goes beyond</span> traditional classrooms by promoting confidence and lifelong learning habits.
+              build strong academic foundations for real-world challenges. <Link to="/contact" className="link-text">SmartEdu goes beyond</Link> traditional classrooms by promoting confidence and lifelong learning habits.
             </p>
           </div>
           <div className="image-content">
@@ -61,10 +64,13 @@ const AboutUs = () => {
         {/* --- 3. SCHOOL BUILDING SECTION (Image Left, Text Right) --- */}
         <section className="split-section reverse-mobile">
           <div className="image-content">
-            <img 
-              src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop" 
-              alt="School Campus" 
+            <img
+              src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop"
+              alt="School Campus"
               className="photo-img"
+              onError={(e) => {
+                e.currentTarget.src = '/assets/about.jpg';
+              }}
             />
           </div>
           <div className="text-content">
@@ -83,7 +89,7 @@ const AboutUs = () => {
         </section>
 
         {/* --- 4. WHY JOIN US LIST --- */}
-        <section className="why-join-section">
+        <section id="why-join" className="why-join-section">
           <div className="why-join-title">
             <h2>Why students<br />need to join our<br />School ??</h2>
           </div>

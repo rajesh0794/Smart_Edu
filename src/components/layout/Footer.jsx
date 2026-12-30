@@ -7,9 +7,10 @@ const Footer = () => {
   const navigate = useNavigate();
   const SUPPORT_PDF_LINK = "/assets/support-documents.pdf";
   const handleSubscribe = () => {
-    if (emailInput) {
-      navigate('/contact', { state: { emailFromFooter: emailInput } });
-      setEmailInput(''); 
+    const trimmed = emailInput.trim();
+    if (trimmed) {
+      navigate('/contact', { state: { emailFromFooter: trimmed } });
+      setEmailInput('');
     }
   };
 
@@ -27,15 +28,15 @@ const Footer = () => {
           </div>
           
           <div className="copyright-text">
-            <p>Copyright © 2025 SmartEdu. All rights reserved.</p>
+            <p>Copyright © {new Date().getFullYear()} SmartEdu. All rights reserved.</p>
             <p className="tagline">Empowering Schools Through Technology</p>
           </div>
 
           <div className="social-icons">
-            <a href="#!" aria-label="Instagram" className="social-icon">📷</a>
-            <a href="#!" aria-label="Website" className="social-icon">🌐</a>
-            <a href="#!" aria-label="Twitter" className="social-icon">🐦</a>
-            <a href="#!" aria-label="YouTube" className="social-icon">▶️</a>
+            <a href="#instagram" onClick={(e) => e.preventDefault()} aria-label="Instagram" title="Instagram (coming soon)" className="social-icon">📷</a>
+            <a href="#website" onClick={(e) => e.preventDefault()} aria-label="Website" title="Website" className="social-icon">🌐</a>
+            <a href="#twitter" onClick={(e) => e.preventDefault()} aria-label="Twitter" title="Twitter (coming soon)" className="social-icon">🐦</a>
+            <a href="#youtube" onClick={(e) => e.preventDefault()} aria-label="YouTube" title="YouTube (coming soon)" className="social-icon">▶️</a>
           </div>
         </div>
         <div className="footer-column">
@@ -62,13 +63,16 @@ const Footer = () => {
         <div className="footer-column newsletter-column">
           <h4>Stay up to date</h4>
           <div className="input-group">
-            <input 
-              type="email" 
-              placeholder="Your email address" 
+            <input
+              type="email"
+              placeholder="Your email address"
               value={emailInput}
-              onChange={(e) => setEmailInput(e.target.value)} // Update state on typing
+              onChange={(e) => setEmailInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleSubscribe();
+              }}
             />
-            <button aria-label="Subscribe" onClick={handleSubscribe}>
+            <button type="button" aria-label="Subscribe" onClick={handleSubscribe}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M22 2L11 13" />
                 <path d="M22 2L15 22L11 13L2 9L22 2Z" />

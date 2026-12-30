@@ -3,22 +3,24 @@ export const ROLES = {
   PRINCIPAL: 'principal',
   TEACHER: 'teacher',
   PARENT: 'parent',
-  STUDENT: 'student'
+  STUDENT: 'student',
 };
+
 export const getDashboardPath = (role) => {
   switch (role) {
     case ROLES.ADMIN:
-      return '/admin';
+      return '/admin/dashboard';
     case ROLES.PRINCIPAL:
-      return '/principal';
+      return '/principal/dashboard';
     case ROLES.TEACHER:
-      return '/teacher';
+      return '/Dashboard/Teacher';
     case ROLES.PARENT:
-      return '/parent';
+      return '/Dashboard/Parent';
     default:
       return '/';
   }
 };
+
 export const hasPermission = (userRole, allowedRoles) => {
   if (!userRole || !allowedRoles) return false;
   return allowedRoles.includes(userRole);

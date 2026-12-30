@@ -1,324 +1,561 @@
-import React, { useEffect, useState } from 'react';
-import { auth, db } from '../../firebase/config'; 
+import React, { useEffect, useMemo, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
-import Papa from 'papaparse'; 
-import './dashboardTeacher.css';
-
+import Papa from 'papaparse';
+import { db } from '../../firebase/config';
+import { useAuth } from '../../hooks/useAuth';
+import { PARENT_DATA_CSV, TEACHER_SHEETS_CONFIG, normalizeSheetRow } from '../../config/sheets';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
+import LoadingSpinner from '../../components/common/LoadingSpinner';
+import './dashboardTeacher.css';
 
-// --- MASTER CONFIGURATION: 10 CLASSES ---
-// I have mapped your 10 distinct Google Sheet files here.
-const TEACHER_SHEETS_CONFIG = [
-  { 
-    email: "anitha@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/12miOQoez-oG15kNzYS21PmlbAyhACIFCHBS3PsptA68/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "lakshmi@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1U3fr6zEOf1QTSw5MuztgoAAMo6k2ovjIds6IcNSkV-A/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "suresh.gupta@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/17E6zOSiEXqIhpJllYl3Sk2-6g-RHF6-qDW17k1CFeXA/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "ananya.reddy@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1HFkNhquxehS96mxHUCvMhhLrHVdIq33b32EzmuHGC2o/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "aadhira@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1rWwEzramIGkompvfO8xvRteN8yx7umAJEmHhcJ1sAQ0/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "padma@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/16EdN9wrBvXzQPaVXBW0lWd5O66raCO2eWE2wK2pAM2w/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "agastya@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/11wC3rNN9SYRlXoz7r7X_0qe5-9cyDlwoPSLX6H6iey0/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "prasad.rao@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1a0HolevXmQK1PMpKM1Dv5eJP7Aebo-HM7d0vKKOLZl0/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "suraj.dev@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1Wn0MgmovE8UxJJXcZTEiHON_bnxg8SHvVCaZeED414I/edit?gid=1177191618#gid=1177191618"
-  },
-  { 
-    email: "m.durga@smartedu.com", 
-    sheetUrl: "https://docs.google.com/spreadsheets/d/1YM4VhKm3NwV0uyYdNzk02LYaHVWZPyYKeaGM6P7GBVY/edit?gid=1177191618#gid=1177191618"
-  }
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-// Helper to convert "Edit URL" to "CSV Export URL" for counting students
 const getCsvUrl = (sheetUrl) => {
   if (!sheetUrl) return null;
-  // Replace '/edit' with '/export?format=csv'
-  return sheetUrl.replace(/\/edit.*$/, "/export?format=csv&gid=1177191618");
+  return sheetUrl.replace(/\/edit.*$/, '/export?format=csv&gid=1177191618');
 };
 
+const normalizeTeacherName = (name) =>
+  String(name || '')
+    .toLowerCase()
+    .replace(/\b(mrs|mr|ms|dr)\.?\s*/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
 const DashboardTeacher = () => {
+  const { user, loading: authLoading, logout } = useAuth();
   const [teacher, setTeacher] = useState(null);
+  const [students, setStudents] = useState([]);
   const [studentCount, setStudentCount] = useState(0);
   const [myConfig, setMyConfig] = useState(null);
+  const [sheetNotice, setSheetNotice] = useState('');
+  const [showStudentsModal, setShowStudentsModal] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [calendarDate, setCalendarDate] = useState(() => new Date());
   const navigate = useNavigate();
 
   useEffect(() => {
-    const initDashboard = async () => {
+    if (authLoading) return;
+    if (!user) {
+      navigate('/login', { replace: true });
+      return;
+    }
+
+    let cancelled = false;
+
+    const loadFallbackFromMasterCsv = async (teacherProfile) => {
       try {
-        const user = auth.currentUser;
-        if (!user) { navigate('/'); return; }
+        const res = await fetch(PARENT_DATA_CSV);
+        if (!res.ok) return;
+        const text = await res.text();
+        if (cancelled) return;
 
-        // 1. Get Teacher Profile
-        const teacherDocRef = doc(db, "teachers", user.email); 
-        const teacherSnap = await getDoc(teacherDocRef);
-        
-        if (teacherSnap.exists()) {
-          const data = teacherSnap.data();
-          setTeacher(data);
+        Papa.parse(text, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (results) => {
+            if (cancelled) return;
+            const rows = results.data.map(normalizeSheetRow);
+            const targetName = normalizeTeacherName(teacherProfile?.name);
+            const targetClass = String(teacherProfile?.classIncharge || '').trim().toLowerCase();
 
-          // 2. Find their specific sheet configuration
-          const config = TEACHER_SHEETS_CONFIG.find(c => c.email === user.email);
-          setMyConfig(config);
+            const matched = rows.filter((row) => {
+              const rowTeacher = normalizeTeacherName(row.class_teacher);
+              const rowClass = String(row.class_section || '').trim().toLowerCase();
+              if (targetName && rowTeacher && (rowTeacher.includes(targetName) || targetName.includes(rowTeacher))) {
+                return true;
+              }
+              if (targetClass && rowClass && rowClass.startsWith(targetClass)) {
+                return true;
+              }
+              return false;
+            });
 
-          // 3. Fetch Student Count from their Sheet (if config exists)
-          if (config && config.sheetUrl) {
-            const csvLink = getCsvUrl(config.sheetUrl);
-            
-            try {
-              const response = await fetch(csvLink);
-              const csvText = await response.text();
-              
-              Papa.parse(csvText, {
-                header: true,
-                // Skips lines until it finds "STUDENT NAME" (The fix for your file format)
-                beforeFirstChunk: (chunk) => {
-                  const lines = chunk.split('\n');
-                  const headerIndex = lines.findIndex(l => l.toUpperCase().includes("STUDENT NAME"));
-                  return headerIndex === -1 ? chunk : lines.slice(headerIndex).join('\n');
-                },
-                complete: (results) => {
-                  // Count valid rows
-                  const count = results.data.filter(r => r["STUDENT NAME"] && r["STUDENT NAME"] !== "").length;
-                  setStudentCount(count);
-                  setLoading(false);
-                }
-              });
-            } catch (csvErr) {
-              console.error("CSV Fetch Error", csvErr);
-              setLoading(false);
+            if (matched.length > 0) {
+              setStudents(matched);
+              setStudentCount(matched.length);
+              setSheetNotice('Showing student count from published school records.');
+            } else {
+              setStudents([]);
+              setStudentCount(0);
+              setSheetNotice('Attendance sheet requires Google Sheets sharing access to sync live counts.');
             }
-          } else {
-            setLoading(false);
-          }
-        } else {
-          setLoading(false);
-        }
+          },
+        });
       } catch (err) {
-        console.error("Error:", err);
-        setLoading(false);
+        console.error('Master CSV fallback error:', err);
+        setSheetNotice('Could not sync student count right now.');
       }
     };
-    initDashboard();
-  }, [navigate]);
 
-  // --- ACTION: OPEN GOOGLE SHEET ---
+    const initDashboard = async () => {
+      setLoading(true);
+      setSheetNotice('');
+      try {
+        let profileData = {
+          name: user.displayName || 'Teacher',
+          email: user.email || '',
+          classIncharge: '',
+          subject: '',
+        };
+
+        if (user.email) {
+          const teacherSnap = await getDoc(doc(db, 'teachers', user.email));
+          if (teacherSnap.exists()) {
+            profileData = { ...profileData, ...teacherSnap.data() };
+          }
+        }
+
+        if (cancelled) return;
+        setTeacher(profileData);
+
+        const config = TEACHER_SHEETS_CONFIG.find(
+          (c) => c.email.toLowerCase() === (user.email || '').toLowerCase()
+        );
+        setMyConfig(config || null);
+
+        let loadedFromPrivateSheet = false;
+        if (config?.sheetUrl) {
+          const csvLink = getCsvUrl(config.sheetUrl);
+          try {
+            const response = await fetch(csvLink);
+            if (response.ok) {
+              const csvText = await response.text();
+              if (!csvText.trim().startsWith('<')) {
+                await new Promise((resolve) => {
+                  Papa.parse(csvText, {
+                    header: true,
+                    beforeFirstChunk: (chunk) => {
+                      const lines = chunk.split('\n');
+                      const headerIndex = lines.findIndex((l) =>
+                        l.toUpperCase().includes('STUDENT NAME')
+                      );
+                      return headerIndex === -1 ? chunk : lines.slice(headerIndex).join('\n');
+                    },
+                    complete: (results) => {
+                      const valid = results.data.filter(
+                        (r) => r['STUDENT NAME'] && String(r['STUDENT NAME']).trim() !== ''
+                      );
+                      if (!cancelled) {
+                        setStudentCount(valid.length);
+                      }
+                      loadedFromPrivateSheet = true;
+                      resolve();
+                    },
+                    error: () => resolve(),
+                  });
+                });
+              }
+            }
+          } catch (csvErr) {
+            console.warn('Private teacher sheet fetch unavailable:', csvErr);
+          }
+        }
+
+        if (!loadedFromPrivateSheet && !cancelled) {
+          await loadFallbackFromMasterCsv(profileData);
+        }
+      } catch (err) {
+        console.error('Teacher Dashboard Error:', err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    initDashboard();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, authLoading, navigate]);
+
+  const calendarDays = useMemo(() => {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+    const offset = (firstDay + 6) % 7; // Convert to Mon=0
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < offset; i += 1) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d += 1) cells.push(d);
+    return cells;
+  }, [calendarDate]);
+
+  const today = new Date();
+  const isToday = (day) =>
+    day &&
+    day === today.getDate() &&
+    calendarDate.getMonth() === today.getMonth() &&
+    calendarDate.getFullYear() === today.getFullYear();
+
+  const changeMonth = (delta) => {
+    setCalendarDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + delta, 1));
+  };
+
   const handleOpenSheet = () => {
-    if (myConfig && myConfig.sheetUrl) {
-      window.open(myConfig.sheetUrl, "_blank");
+    if (myConfig?.sheetUrl) {
+      window.open(myConfig.sheetUrl, '_blank', 'noopener,noreferrer');
     } else {
-      alert("No attendance sheet linked for this account.");
+      alert('No attendance sheet linked for this account.');
     }
   };
 
-  if (loading) return <div className="loading-screen">Loading Dashboard...</div>;
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
+
+  if (authLoading || loading) {
+    return (
+      <div className="page-wrapper teacher-portal">
+        <Navbar />
+        <div className="loading-screen">
+          <LoadingSpinner message="Loading Teacher Dashboard..." />
+        </div>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
-    <div className="page-wrapper">
+    <div className="page-wrapper teacher-portal">
       <Navbar />
 
       <div className="teacher-dash-wrapper">
-        
-        {/* --- HERO BANNER --- */}
         <div className="edu-banner">
           <div className="banner-inner">
-            <h1>Improve, and <br/> Succeed Smarter</h1>
-            <h2 className="edu-logo-text">with <span>SmartEdu.</span></h2>
-            <button className="learn-btn">Learn More</button>
+            <h1>
+              Improve, and <br /> Succeed Smarter
+            </h1>
+            <h2 className="edu-logo-text">
+              with <span>SmartEdu.</span>
+            </h2>
+            <button
+              type="button"
+              className="learn-btn"
+              onClick={() => navigate('/about')}
+            >
+              Learn More
+            </button>
           </div>
         </div>
 
-        {/* --- HEADER --- */}
         <div className="dash-header-row">
-            <button className="back-nav-btn" onClick={() => navigate(-1)}>
-                <span>‹</span> Back
-            </button>
-            <div className="dash-pill-title">Teacher Dashboard</div>
-            <div style={{width: '80px'}}></div>
+          <button type="button" className="back-nav-btn" onClick={() => navigate('/')}>
+            <span>‹</span> Home
+          </button>
+          <div className="dash-pill-title">Teacher Dashboard</div>
+          <button type="button" className="logout-pill-btn" onClick={handleLogout}>
+            Sign Out
+          </button>
         </div>
 
-        {/* --- PROFILE & STATS --- */}
         <div className="profile-stats-container">
-            <div className="teacher-profile-box">
-                <div className="teacher-avatar">
-                    <svg viewBox="0 0 24 24" fill="#888"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                </div>
-                <h3>{teacher?.name || "Teacher"}</h3>
-                <p>{teacher?.email}</p>
+          <div className="teacher-profile-box">
+            <div className="teacher-avatar">
+              <svg viewBox="0 0 24 24" fill="#888">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
             </div>
+            <h3>{teacher?.name || 'Teacher'}</h3>
+            <p>{teacher?.email}</p>
+            {(teacher?.classIncharge || teacher?.subject) && (
+              <p style={{ color: '#2e7d32', fontWeight: 600, marginTop: '4px' }}>
+                {[teacher.classIncharge && `Class ${teacher.classIncharge}`, teacher.subject]
+                  .filter(Boolean)
+                  .join(' • ')}
+              </p>
+            )}
+          </div>
 
-            <div className="stats-cards-row">
-                <div className="stat-card">
-                    <div className="icon orange">📚</div>
-                    <h4>Courses</h4>
-                    <h2>6</h2>
-                </div>
-                <div className="stat-card">
-                    <div className="icon green">👨‍🏫</div>
-                    <h4>Classes</h4>
-                    <h2>1</h2>
-                </div>
-                <div className="stat-card">
-                    <div className="icon blue">🎓</div>
-                    <h4>Total Students</h4>
-                    <h2>{studentCount}</h2>
-                </div>
+          <div className="stats-cards-row">
+            <div className="stat-card">
+              <div className="icon orange">📚</div>
+              <h4>Courses</h4>
+              <h2>6</h2>
             </div>
+            <div className="stat-card">
+              <div className="icon green">👨‍🏫</div>
+              <h4>Classes</h4>
+              <h2>1</h2>
+            </div>
+            <div className="stat-card">
+              <div className="icon blue">🎓</div>
+              <h4>Total Students</h4>
+              <h2>{studentCount}</h2>
+            </div>
+          </div>
         </div>
 
-        {/* --- MAIN GRID --- */}
+        {sheetNotice && (
+          <div className="sheet-notice" role="status">
+            ℹ️ {sheetNotice}
+          </div>
+        )}
+
         <div className="dashboard-grid">
-            {/* Schedule Section */}
-            <div className="schedule-section">
-                <h3 className="section-title-blue">WEEKLY COURSE SCHEDULE</h3>
-                <div className="schedule-table-img">
-                   {/* (Keeping your visual schedule unchanged) */}
-                   <div className="sched-header">
-                        <span>Week</span> <span>14<br/>Mon</span> <span>15<br/>Tue</span> <span className="active">16<br/>Wed</span> <span>17<br/>Thu</span> <span>18<br/>Fri</span> <span>19<br/>Sat</span> <span>20<br/>Sun</span>
-                    </div>
-                    <div className="sched-body">
-                        <div className="time-row">09:00</div>
-                        <div className="time-row">10:00</div>
-                        <div className="class-block pink" style={{top: '60px', left: '12%'}}>
-                            <b>7th</b><br/>09:30 - 11:20
-                        </div>
-                        <div className="time-row">11:00</div>
-                        <div className="class-block purple" style={{top: '120px', left: '36%'}}>
-                            <b>4th</b><br/>11:30 - 12:30
-                        </div>
-                        <div className="class-block purple-light" style={{top: '120px', left: '48%'}}>
-                            <b>6th</b><br/>11:30 - 12:30
-                        </div>
-                        <div className="time-row">12:00</div>
-                        <div className="class-block yellow" style={{top: '160px', left: '60%'}}>
-                            <b>10th</b><br/>12:00 - 13:40
-                        </div>
-                        <div className="time-row">13:00</div>
-                        <div className="time-row">14:00</div>
-                        <div className="class-block cyan" style={{top: '220px', left: '36%'}}>
-                            <b>9th</b><br/>14:00 - 15:40
-                        </div>
-                        <div className="time-row">15:00</div>
-                        <div className="class-block orange" style={{top: '260px', left: '60%'}}>
-                            <b>8th</b><br/>15:00 - 16:00
-                        </div>
-                        <div className="time-row">16:00</div>
-                    </div>
-                </div>
+          <div className="schedule-section">
+            <h3 className="section-title-blue">WEEKLY COURSE SCHEDULE</h3>
+            <div className="schedule-table-wrap">
+              <table className="sched-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th className="active">Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="time-cell">09:30 – 11:20</td>
+                    <td><span className="sched-pill pink">7th Class</span></td>
+                    <td />
+                    <td><span className="sched-pill pink">7th Class</span></td>
+                    <td />
+                    <td />
+                    <td />
+                  </tr>
+                  <tr>
+                    <td className="time-cell">11:30 – 12:30</td>
+                    <td />
+                    <td><span className="sched-pill purple">4th Class</span></td>
+                    <td><span className="sched-pill purple-light">6th Class</span></td>
+                    <td><span className="sched-pill purple">4th Class</span></td>
+                    <td />
+                    <td />
+                  </tr>
+                  <tr>
+                    <td className="time-cell">12:40 – 13:40</td>
+                    <td />
+                    <td />
+                    <td />
+                    <td><span className="sched-pill yellow">10th Class</span></td>
+                    <td><span className="sched-pill yellow">10th Class</span></td>
+                    <td />
+                  </tr>
+                  <tr>
+                    <td className="time-cell">14:00 – 15:00</td>
+                    <td><span className="sched-pill cyan">9th Class</span></td>
+                    <td><span className="sched-pill cyan">9th Class</span></td>
+                    <td />
+                    <td />
+                    <td><span className="sched-pill cyan">9th Class</span></td>
+                    <td />
+                  </tr>
+                  <tr>
+                    <td className="time-cell">15:00 – 16:00</td>
+                    <td />
+                    <td />
+                    <td />
+                    <td><span className="sched-pill orange">8th Class</span></td>
+                    <td><span className="sched-pill orange">8th Class</span></td>
+                    <td><span className="sched-pill purple-light">Review</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="calendar-events-section">
+            <div className="mini-calendar">
+              <h4>Calendar</h4>
+              <div className="cal-header">
+                <button
+                  type="button"
+                  className="cal-nav-btn"
+                  aria-label="Previous month"
+                  onClick={() => changeMonth(-1)}
+                >
+                  ←
+                </button>
+                <span>
+                  {MONTH_NAMES[calendarDate.getMonth()]} {calendarDate.getFullYear()}
+                </span>
+                <button
+                  type="button"
+                  className="cal-nav-btn"
+                  aria-label="Next month"
+                  onClick={() => changeMonth(1)}
+                >
+                  →
+                </button>
+              </div>
+              <div className="cal-grid">
+                <span className="day-name">Mon</span>
+                <span className="day-name">Tue</span>
+                <span className="day-name">Wed</span>
+                <span className="day-name">Thu</span>
+                <span className="day-name">Fri</span>
+                <span className="day-name">Sat</span>
+                <span className="day-name">Sun</span>
+                {calendarDays.map((day, idx) => (
+                  <span
+                    key={`${idx}-${day ?? 'empty'}`}
+                    className={isToday(day) ? 'cal-today' : undefined}
+                  >
+                    {day ?? ''}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Calendar Section */}
-            <div className="calendar-events-section">
-                <div className="mini-calendar">
-                    <h4>Calendar</h4>
-                    <div className="cal-header">
-                        <span>←</span> February 2024 <span>→</span>
-                    </div>
-                    <div className="cal-grid">
-                        <span className="day-name">Mon</span> <span className="day-name">Tue</span> <span className="day-name">Wed</span> <span className="day-name">Thu</span> <span className="day-name">Fri</span> <span className="day-name">Sat</span> <span className="day-name">Sun</span>
-                        <span></span> <span></span> <span></span> <span>1</span> <span>2</span> <span>3</span> <span>4</span>
-                        <span>5</span> <span>6</span> <span>7</span> <span>8</span> <span>9</span> <span>10</span> <span>11</span>
-                        <span>12</span> <span>13</span> <span>14</span> <span>15</span> <span>16</span> <span>17</span> <span>18</span>
-                        <span>19</span> <span>20</span> <span>21</span> <span>22</span> <span>23</span> <span>24</span> <span>25</span>
-                        <span>26</span> <span>27</span> <span>28</span> <span>29</span> <span>30</span> <span>31</span>
-                    </div>
+            <div className="events-box">
+              <h4>Upcoming School Events</h4>
+              <p className="sub-date">Academic Year 2025 – 2026</p>
+              <div className="event-item border-red">
+                <div className="evt-icon">🔴</div>
+                <div className="evt-info">
+                  <h5>Ugadi Celebration</h5>
+                  <p>Cultural Assembly &amp; Activities</p>
                 </div>
-
-                <div className="events-box">
-                    <h4>Upcoming Events School</h4>
-                    <p className="sub-date">2026 1st June Monday - 22 April Sunday</p>
-                    <div className="event-item border-red">
-                        <div className="evt-icon">🔴</div>
-                        <div className="evt-info">
-                            <h5>Ugadi</h5>
-                            <p>2nd of February - Tuesday<br/>11:30 - 12:30</p>
-                        </div>
-                    </div>
-                    {/* Add more events as needed */}
+              </div>
+              <div className="event-item border-green">
+                <div className="evt-icon">🟢</div>
+                <div className="evt-info">
+                  <h5>Unit Assessments</h5>
+                  <p>Check Academic Calendar for dates</p>
                 </div>
+              </div>
             </div>
+          </div>
         </div>
 
-        {/* --- EXAM DATES --- */}
         <div className="exams-header">
-             <span className="icon">📄</span> Exams Dates
+          <span className="icon">📄</span> Exam Dates
         </div>
 
         <div className="exam-card border-left-red">
-             <div className="card-title">WEEKLY TESTS</div>
-             <table className="exam-table">
-                 <thead><tr><th>Date</th><th>Test type</th><th>Subjects</th></tr></thead>
-                 <tbody>
-                     <tr><td>06-07-2025</td><td>Weekly test</td><td>English</td></tr>
-                     <tr><td>07-06-2025</td><td>Weekly test</td><td>Mathematics</td></tr>
-                 </tbody>
-             </table>
+          <div className="card-title">WEEKLY TESTS</div>
+          <table className="exam-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Test Type</th>
+                <th>Subjects</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>06-07-2025</td>
+                <td>Weekly test</td>
+                <td>English</td>
+              </tr>
+              <tr>
+                <td>07-06-2025</td>
+                <td>Weekly test</td>
+                <td>Mathematics</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        {/* --- LINKS SECTION (The Important Part) --- */}
         <div className="bottom-links-grid">
-            <div className="homework-section">
-                <h4>✅ Homework Update Weekly</h4>
-                <ul>
-                    <li><span className="dot yellow"></span> English <span className="chk">✔</span></li>
-                    <li><span className="dot blue"></span> Mathematics <span className="chk">✔</span></li>
-                    <li><span className="dot green"></span> First Language <span className="chk">✔</span></li>
-                    <li><span className="dot red"></span> Science <span className="chk">✔</span></li>
-                </ul>
-            </div>
-            
-            <div className="links-section">
-                <ul>
-                    {/* THIS CLICKABLE BUTTON OPENS THE SPECIFIC SHEET */}
-                    <li 
-                      onClick={handleOpenSheet} 
-                      className="clickable-link" 
-                      style={{
-                        cursor: 'pointer', 
-                        color: '#d32f2f', // Red color to stand out
-                        fontWeight: 'bold',
-                        transition: 'all 0.2s',
-                        borderBottom: '1px dashed #d32f2f'
-                      }}
-                      onMouseOver={(e) => e.target.style.opacity = '0.7'}
-                      onMouseOut={(e) => e.target.style.opacity = '1'}
-                    >
-                        🔴 Daily Attendance (Click Here ↗)
-                    </li>
-                    
-                    {/* Other links can be hooked up similarly if needed */}
-                    <li>🔴 Students Details</li>
-                    <li>🔴 Fees Structure</li>
-                    <li>🔴 Academic Calendar</li>
-                    <li>🔴 Exam Schedule</li>
-                </ul>
-            </div>
+          <div className="homework-section">
+            <h4>✅ Homework Update Weekly</h4>
+            <ul>
+              <li>
+                <span className="dot" style={{ backgroundColor: '#fbc02d' }} /> English{' '}
+                <span className="chk">✔</span>
+              </li>
+              <li>
+                <span className="dot" style={{ backgroundColor: '#1976d2' }} /> Mathematics{' '}
+                <span className="chk">✔</span>
+              </li>
+              <li>
+                <span className="dot" style={{ backgroundColor: '#43a047' }} /> First Language{' '}
+                <span className="chk">✔</span>
+              </li>
+              <li>
+                <span className="dot" style={{ backgroundColor: '#e53935' }} /> Science{' '}
+                <span className="chk">✔</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="links-section">
+            <ul>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleOpenSheet}
+                  className="teacher-action-link primary"
+                >
+                  🔴 Daily Attendance Sheet (Open ↗)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setShowStudentsModal((prev) => !prev)}
+                  className="teacher-action-link"
+                >
+                  📋 {showStudentsModal ? 'Hide' : 'View'} Students Details ({studentCount})
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/calendar')}
+                  className="teacher-action-link"
+                >
+                  📅 Academic Calendar
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/contact')}
+                  className="teacher-action-link"
+                >
+                  📞 Contact Administration
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
 
+        {showStudentsModal && (
+          <div className="exam-card border-left-green mt-30" style={{ overflowX: 'auto' }}>
+            <div className="card-title">CLASS STUDENTS</div>
+            {students.length === 0 ? (
+              <p style={{ textAlign: 'center', color: '#666' }}>
+                No student rows loaded from the public sheet for this teacher yet.
+              </p>
+            ) : (
+              <table className="exam-table">
+                <thead>
+                  <tr>
+                    <th>Reg No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Attendance</th>
+                    <th>Parent Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {students.map((s, idx) => (
+                    <tr key={s.reg_no || idx}>
+                      <td>{s.reg_no || '—'}</td>
+                      <td>{s.student_name || '—'}</td>
+                      <td>{s.class_section || '—'}</td>
+                      <td>
+                        {s.days_present || 0}/{s.total_working_days || 0}
+                      </td>
+                      <td>{s.parent_email || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
       </div>
       <Footer />
     </div>

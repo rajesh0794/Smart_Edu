@@ -1,167 +1,173 @@
-/* =========================================
-   1. GLOBAL & VARS
-   ========================================= */
-:root {
-  --bg-hero-green: #a7f3d0; 
-  --text-dark-green: #1a5d1a;
-  --primary-green: #4CAF4F;
-  --bg-grey: #f5f5f5;
-  --white: #ffffff;
-  --text-dark: #333;
-  --font-main: 'Inter', sans-serif;
-}
-
+/* Scoped to .address-page to prevent cross-page CSS collisions */
 .address-page {
+  --bg-hero-green: #bbf7d0;
+  --text-dark-green: #14532d;
+  --primary-green: #16a34a;
+  --bg-grey: #f4f6f8;
+  --white: #ffffff;
+  --text-dark: #1f2937;
+  --font-main: 'Inter', 'Poppins', sans-serif;
+
   font-family: var(--font-main);
   background-color: var(--bg-grey);
   color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.text-center { text-align: center; }
-.text-dark-green { color: var(--text-dark-green); }
+.address-page .text-center { text-align: center; }
+.address-page .text-dark-green { color: var(--text-dark-green); }
 
-/* =========================================
-   2. HERO SECTION
-   ========================================= */
-.address-hero {
-  background-color: var(--bg-hero-green);
-  padding: 80px 20px;
+.address-page .address-hero {
+  background: linear-gradient(120deg, #dcfce7 0%, #86efac 100%);
+  padding: 76px 20px;
   text-align: center;
 }
 
-.hero-content h1 {
-  font-size: 3.5rem;
+.address-page .hero-content h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   font-weight: 800;
-  line-height: 1.2;
-  color: #000;
+  line-height: 1.18;
+  color: #0f172a;
   margin: 0;
 }
 
-/* =========================================
-   3. ADDRESS CARD LAYOUT
-   ========================================= */
-.address-main-section {
-  padding: 60px 20px;
+.address-page .address-main-section {
+  flex: 1;
+  padding: 56px 20px;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-.address-card {
+.address-page .address-card {
   display: flex;
   background: var(--white);
   width: 100%;
-  max-width: 1000px;
+  max-width: 1020px;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-  min-height: 500px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.08);
+  min-height: 480px;
 }
 
-/* --- LEFT SIDE: MAP --- */
-.map-container {
-  flex: 1.2; /* Takes slightly more space than info */
+.address-page .map-container {
+  flex: 1.2;
   position: relative;
-  background: #eee;
+  background: #e5e7eb;
+  min-height: 360px;
 }
 
-/* --- RIGHT SIDE: INFO --- */
-.info-container {
+.address-page .info-container {
   flex: 1;
-  padding: 50px 40px;
+  padding: 44px 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.school-branding {
+.address-page .school-branding {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.school-branding h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
+.address-page .school-branding h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
   color: var(--primary-green);
   margin: 0;
 }
 
-.official-details {
+.address-page .official-details {
   width: 100%;
 }
 
-.legal-text {
+.address-page .legal-text {
   font-size: 0.9rem;
-  color: #555;
+  color: #6b7280;
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin: 0 0 18px 0;
   font-style: italic;
 }
 
-.divider {
+.address-page .divider {
   height: 1px;
   width: 60%;
-  background-color: #eee;
-  margin: 20px auto;
+  background-color: #e5e7eb;
+  margin: 18px auto;
 }
 
-.contact-details p {
-  font-size: 1rem;
-  margin-bottom: 12px;
-  line-height: 1.5;
-  color: #333;
+.address-page .contact-details p {
+  font-size: 0.98rem;
+  margin: 0 0 10px 0;
+  line-height: 1.55;
+  color: #374151;
 }
 
-.contact-details strong {
-  color: #000;
+.address-page .contact-details strong {
+  color: #111827;
 }
 
-/* =========================================
-   4. BUTTON STYLING (For Anchor Tag)
-   ========================================= */
-.direction-btn {
-  margin-top: 30px;
-  background-color: #000;
+.address-page .direction-btn {
+  margin-top: 26px;
+  background-color: #111827;
   color: var(--white);
   border: none;
-  padding: 12px 30px;
-  border-radius: 50px;
-  font-size: 1rem;
+  padding: 13px 32px;
+  border-radius: 999px;
+  font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s, background 0.3s;
-  
-  /* Critical styles for <a> tag to look like button */
+  transition: transform 0.2s, background-color 0.2s;
   text-decoration: none;
   display: inline-block;
 }
 
-.direction-btn:hover {
-  transform: scale(1.05);
+.address-page .direction-btn:hover {
+  transform: translateY(-2px);
   background-color: var(--primary-green);
-  color: #fff;
+  color: #ffffff;
 }
 
-/* =========================================
-   5. RESPONSIVE DESIGN
-   ========================================= */
 @media (max-width: 900px) {
-  .address-card {
+  .address-page .address-card {
     flex-direction: column;
   }
 
-  .map-container {
-    height: 300px; /* Specific height for mobile map */
+  .address-page .map-container {
+    height: 280px;
     flex: none;
   }
 
-  .info-container {
-    padding: 40px 20px;
+  .address-page .info-container {
+    padding: 32px 20px;
   }
-  
-  .hero-content h1 {
-    font-size: 2.5rem;
+}
+
+@media (max-width: 520px) {
+  .address-page .address-hero {
+    padding: 52px 16px;
+  }
+
+  .address-page .address-main-section {
+    padding: 32px 14px;
+  }
+
+  .address-page .school-branding h2 {
+    font-size: 1.75rem;
+  }
+
+  .address-page .contact-details p {
+    word-break: break-word;
+  }
+
+  .address-page .direction-btn {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
   }
 }

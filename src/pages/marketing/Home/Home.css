@@ -2,25 +2,25 @@
    1. HERO / MARKETING ANIMATIONS
    ========================================= */
 
-/* Keep page-level theme variables local to this page to avoid conflicts */
-:root {
+/* Keep page-level theme variables scoped to .home-page to avoid cross-page conflicts */
+.home-page {
   --primary-color: #4CAF4F;
-  --primary-dark: #388E3C;
+  --primary-dark: #166534;
   --accent-yellow: #FFC107;
   --accent-hover: #ffdb4f;
   --white: #FFFFFF;
-  --text-body: #4A5568;
-  --revealDur: 900ms;
-  --primary-green: #27ae58;
+  --text-body: #374151;
+  --revealDur: 800ms;
+  --primary-green: #16a34a;
   --accent-green: #14532b;
   --classic-white: #ffffff;
-  --bg-light: #f6fbf7;
-  --font-body: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-heading: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  --bg-light: #f0fdf4;
+  --font-body: 'Inter', 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: 'Inter', 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;
   --radius-btn: 999px;
-  --radius-card: 22px;
-  --card-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  --hover-shadow: 0 16px 42px rgba(76, 175, 80, 0.2);
+  --radius-card: 20px;
+  --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+  --hover-shadow: 0 16px 38px rgba(22, 163, 74, 0.18);
 }
 
 * {
@@ -35,7 +35,7 @@
   }
 }
 
-body {
+.home-page {
   margin: 0;
   font-family: var(--font-body);
   color: var(--text-body);
@@ -44,7 +44,9 @@ body {
   letter-spacing: 0.01em;
 }
 
-h1, h2, h3 {
+.home-page h1,
+.home-page h2,
+.home-page h3 {
   font-family: var(--font-heading);
   color: var(--primary-dark);
   font-weight: 800;
@@ -64,15 +66,12 @@ h1, h2, h3 {
   padding: 5rem 1.5rem 4rem;
   color: var(--white);
   overflow: hidden;
-  background: linear-gradient(
-      rgba(12, 82, 49, 0.72),
-      rgba(22, 101, 52, 0.78)
-    ),
-    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDAeNqNY-H2YhTdmTdq7Lrx3h-dQfRufhymEpaS2p5aA&s=10');
-  background-size: cover;
+  background: radial-gradient(circle at 20% 20%, rgba(134, 239, 172, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(250, 204, 21, 0.16) 0%, transparent 40%),
+    linear-gradient(135deg, #0c5231 0%, #166534 55%, #14532d 100%);
+  background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  animation: seHeroBgZoom 22s ease-in-out infinite;
   transform: translateZ(0);
   isolation: isolate;
 }
@@ -146,7 +145,7 @@ h1, h2, h3 {
   box-shadow: 0 8px 20px rgba(255, 193, 7, 0.5);
 }
 
-.section-box {
+.home-page .section-box {
   padding: clamp(3rem, 6vw, 4.5rem) 1.25rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -170,7 +169,7 @@ h1, h2, h3 {
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
-  text-fill-color: transparent;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: background-position 0.5s ease;
 }
@@ -349,40 +348,60 @@ h1, h2, h3 {
 
 @media (max-width: 640px) {
   .hero-section {
-    min-height: 78vh;
-    padding: 4.5rem 1rem 3rem;
+    min-height: 70vh;
+    padding: 3.5rem 1rem 2.75rem;
   }
 
   .hero-section h1 {
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.75rem, 7.5vw, 2.3rem);
+    margin-bottom: 0.85rem;
   }
 
   .hero-subtext {
+    font-size: 0.98rem;
     margin-bottom: 1.5rem;
   }
 
   .cta-btn {
     width: 100%;
-    max-width: 260px;
+    max-width: 280px;
     padding: 0.9rem 1.25rem;
+    min-height: 46px;
   }
 
-  .section-box {
-    padding: 2.5rem 1rem;
+  .home-page .section-box {
+    padding: 2.25rem 1rem;
   }
 
-  .section-box h2 {
-    font-size: 1.8rem;
+  .home-page .section-box h2 {
+    font-size: 1.6rem;
+    display: block;
+  }
+
+  .home-page .section-box p {
+    font-size: 0.96rem;
+    line-height: 1.7;
   }
 
   .list-section li {
-    padding: 1.25rem;
+    padding: 1.15rem;
+    font-size: 0.95rem;
   }
 
   .principal-section,
   .achievement-section {
-    margin: 2rem 0.75rem;
-    border-radius: 20px;
+    margin: 1.5rem 0.75rem;
+    padding: 1.75rem 1.15rem;
+    border-radius: 18px;
+  }
+
+  .principal-avatar {
+    width: 150px;
+  }
+
+  .achievement-icon svg {
+    width: 120px;
+    height: 120px;
   }
 
   .floating-shapes {
@@ -390,7 +409,7 @@ h1, h2, h3 {
   }
 
   .cta-section {
-    padding: 3rem 1rem;
+    padding: 2.75rem 1rem;
   }
 }
 .floating-shapes {

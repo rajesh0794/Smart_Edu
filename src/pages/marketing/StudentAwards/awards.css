@@ -1,331 +1,347 @@
-/* =========================================
-   1. GLOBAL & VARS
-   ========================================= */
-:root {
-  --green-gradient: linear-gradient(90deg, #bbf7d0 0%, #86efac 100%);
-  --bg-beige: #F9EBC8;
-  --bg-grey: #EEEEEE;
-  --bg-cream: #FFFDF5;
-  --bg-purple: #EFE6FA;
-  --bg-light-green: #DFF5CE;
-  --primary-green: #228B22;
-  --text-dark: #333;
-  --font-main: 'Inter', sans-serif;
-}
-
+/* Scoped to .awards-page to prevent cross-page CSS collisions */
 .awards-page {
+  --green-gradient: linear-gradient(120deg, #dcfce7 0%, #86efac 100%);
+  --bg-beige: #f9ebc8;
+  --bg-grey: #f3f4f6;
+  --bg-cream: #fffdf5;
+  --bg-purple: #efe6fa;
+  --bg-light-green: #dff5ce;
+  --primary-green: #166534;
+  --text-dark: #1f2937;
+  --font-main: 'Inter', 'Poppins', sans-serif;
+
   font-family: var(--font-main);
   color: var(--text-dark);
 }
 
-/* Helper Classes */
-.text-center { text-align: center; }
-.text-white { color: #fff; }
-.green-text { color: var(--primary-green); font-size: 0.95rem; line-height: 1.6; }
+.awards-page .text-center { text-align: center; }
+.awards-page .text-highlight { color: #14532d; }
+.awards-page .green-text { color: var(--primary-green); font-size: 0.98rem; line-height: 1.65; }
 
-.section-container { 
-  padding: 60px 20px; 
-  width: 100%; 
+.awards-page .section-container {
+  padding: 64px 24px;
+  width: 100%;
 }
 
-.content-wrapper { 
-  max-width: 1200px; 
-  margin: 0 auto; 
+.awards-page .content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* Backgrounds */
-.bg-white { background-color: #fff; }
-.bg-beige { background-color: var(--bg-beige); }
-.bg-grey { background-color: var(--bg-grey); }
-.bg-cream { background-color: var(--bg-cream); }
-.bg-purple { background-color: var(--bg-purple); }
-.bg-light-green { background-color: var(--bg-light-green); }
+.awards-page .bg-white { background-color: #ffffff; }
+.awards-page .bg-beige { background-color: var(--bg-beige); }
+.awards-page .bg-grey { background-color: var(--bg-grey); }
+.awards-page .bg-cream { background-color: var(--bg-cream); }
+.awards-page .bg-purple { background-color: var(--bg-purple); }
+.awards-page .bg-light-green { background-color: var(--bg-light-green); }
 
-/* =========================================
-   2. HERO SECTION
-   ========================================= */
-.awards-hero {
+.awards-page .awards-hero {
   background: var(--green-gradient);
-  padding: 100px 20px;
+  padding: 88px 20px;
   text-align: center;
 }
 
-.hero-content h1 {
-  font-size: 3.5rem;
+.awards-page .hero-content h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   font-weight: 800;
-  margin-bottom: 30px;
-  line-height: 1.2;
+  margin: 0 0 28px 0;
+  line-height: 1.18;
+  color: #0f172a;
 }
 
-.black-pill-btn {
-  background-color: #000;
-  color: #fff;
+.awards-page .black-pill-btn {
+  display: inline-block;
+  background-color: #111827;
+  color: #ffffff;
   border: none;
-  padding: 12px 35px;
-  border-radius: 50px;
+  padding: 13px 34px;
+  border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.black-pill-btn:hover {
-  transform: scale(1.05);
+.awards-page .black-pill-btn:hover {
+  background-color: #14532d;
+  transform: translateY(-2px);
 }
 
-/* =========================================
-   3. SECTIONS TYPOGRAPHY
-   ========================================= */
-.section-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  color: #000;
+.awards-page .section-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  margin: 0 0 18px 0;
+  color: #111827;
 }
 
-.section-desc {
-  max-width: 900px;
+.awards-page .section-desc {
+  max-width: 860px;
   margin: 0 auto 40px auto;
   font-weight: 500;
 }
 
-/* Split Layout (Text Left / Image Right) */
-.split-layout {
+.awards-page .split-layout {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 50px;
+  gap: 48px;
 }
 
-.text-side { flex: 1; }
-.img-side { flex: 1; display: flex; justify-content: center; }
+.awards-page .text-side { flex: 1; }
+.awards-page .img-side { flex: 1; display: flex; justify-content: center; }
 
-/* =========================================
-   4. LIST STYLES
-   ========================================= */
-.award-list { list-style: none; padding: 0; }
-.award-list li {
-  margin-bottom: 20px;
+.awards-page .award-list {
+  list-style: none;
+  padding: 0 0 0 18px;
+  margin: 0;
+}
+
+.awards-page .award-list li {
+  margin-bottom: 18px;
   font-size: 1rem;
   line-height: 1.6;
 }
 
-/* Default Bullet (Black) */
-.award-list li::before {
-  content: "•";
-  color: var(--text-dark); 
+.awards-page .award-list li::before {
+  content: '•';
+  color: var(--text-dark);
   font-weight: bold;
-  display: inline-block; 
+  display: inline-block;
   width: 1em;
   margin-left: -1em;
 }
 
-/* Green Text Lists (Sports & Leadership) */
-.award-list.green-bullets li,
-.green-text li {
+.awards-page .award-list.green-bullets li {
   color: var(--primary-green);
   font-weight: 500;
 }
-.award-list.green-bullets li::before {
+
+.awards-page .award-list.green-bullets li::before {
   color: var(--primary-green);
 }
 
-/* Center List (Sports Section) */
-.award-list-center {
+.awards-page .award-list-center {
   list-style: none;
   padding: 0;
-  margin-bottom: 50px;
+  margin: 0 0 44px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 10px;
 }
-.award-list-center li { 
-  margin-bottom: 12px;
+
+.awards-page .award-list-center li {
   color: var(--primary-green);
   font-weight: 500;
+  max-width: 780px;
 }
-.award-list-center li::before {
-  content: "•";
+
+.awards-page .award-list-center li::before {
+  content: '•';
   color: var(--primary-green);
   margin-right: 8px;
 }
 
-/* =========================================
-   5. CARDS & GRID LAYOUTS
-   ========================================= */
-
-/* --- SHARED AVATAR STYLES --- */
-/* This creates the white circle BEHIND the image */
-.avatar-wrapper-white {
-  background-color: #fff;
+.awards-page .avatar-wrapper-white {
+  background-color: #ffffff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  margin-bottom: 15px; /* Space between circle and text */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  margin-bottom: 14px;
 }
 
-/* --- 10TH ACADEMIC (Top 3) --- */
-.winners-grid-3 {
+.awards-page .winners-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 50px;
+  gap: 28px;
+  margin-top: 36px;
   justify-items: center;
 }
-.winner-card {
+
+.awards-page .winner-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 28px 20px;
+  width: 100%;
+  max-width: 280px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.avatar.silhouette {
-  width: 120px; 
-  height: 120px;
-  opacity: 0.6;
-  margin-bottom: 10px;
+
+.awards-page .winner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
-.rank-badge {
-  background-color: #000;
-  color: #fff;
-  width: 32px; height: 32px;
-  border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: bold; font-size: 1.2rem;
+
+.awards-page .winner-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #111827;
+}
+
+.awards-page .rank-badge {
+  background-color: #111827;
+  color: #fbbf24;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
   margin-bottom: 10px;
 }
 
-/* --- SPORTS AWARDS (Grid of 6) --- */
-.winners-grid-6 {
+.awards-page .winners-grid-6 {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 15px;
+  gap: 18px;
   width: 100%;
 }
 
-.winner-card-mini {
+.awards-page .winner-card-mini {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* The white circle container for Sports */
-.winner-card-mini .avatar-wrapper-white {
-  width: 110px;
-  height: 110px;
+.awards-page .winner-card-mini .avatar-wrapper-white {
+  width: 104px;
+  height: 104px;
 }
 
-/* The image inside */
-.avatar-circle-mini {
-  width: 60px; /* Smaller image inside big white circle */
-  height: 60px;
-  opacity: 0.5;
-  object-fit: contain;
-}
-
-/* Text Styling for Sports */
-.winner-card-mini h4 {
-  font-size: 1rem;
+.awards-page .winner-card-mini h4 {
+  font-size: 0.96rem;
   font-weight: 700;
   margin: 0;
-  color: #000;
-}
-.winner-card-mini p {
-  font-size: 0.9rem;
-  margin: 5px 0 0 0;
-  color: #000;
+  color: #111827;
 }
 
-/* --- LEADERSHIP & EFFORT (LARGE SINGLE) --- */
-.winner-circle-card {
+.awards-page .winner-card-mini p {
+  font-size: 0.88rem;
+  margin: 4px 0 0 0;
+  color: #4b5563;
+}
+
+.awards-page .winner-circle-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Large white circle container */
-.winner-circle-card .avatar-wrapper-white {
-  width: 250px;
-  height: 250px;
-  margin-bottom: 20px;
+.awards-page .winner-circle-card .avatar-wrapper-white {
+  width: 210px;
+  height: 210px;
+  margin-bottom: 16px;
 }
 
-.avatar-circle {
-  width: 140px;
-  height: 140px;
-  opacity: 0.6;
-  object-fit: contain;
-}
-
-.winner-circle-card h3 {
-  font-size: 1.3rem;
+.awards-page .winner-circle-card h3 {
+  font-size: 1.25rem;
   font-weight: 700;
   margin: 0;
+  color: #111827;
 }
-.winner-circle-card p {
-  font-size: 1rem;
-  margin-top: 5px;
+
+.awards-page .winner-circle-card p {
+  font-size: 0.98rem;
+  margin: 4px 0 0 0;
   font-weight: 600;
+  color: #374151;
 }
 
-/* --- ATTENDANCE (Grid of 2) --- */
-.winners-grid-2 {
+.awards-page .winners-grid-2 {
   display: flex;
   justify-content: center;
-  gap: 100px;
-  margin-top: 40px;
+  gap: 80px;
+  margin-top: 32px;
+  flex-wrap: wrap;
 }
-.winner-card-simple {
+
+.awards-page .winner-card-simple {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
-.winner-card-simple .avatar-wrapper-white {
-  width: 150px;
-  height: 150px;
-}
-.avatar-circle-small {
-  width: 80px; height: 80px;
-  opacity: 0.5;
-}
-.winner-card-simple h3 {
-  font-size: 1.1rem; font-weight: 700; margin: 0;
+
+.awards-page .winner-card-simple .avatar-wrapper-white {
+  width: 140px;
+  height: 140px;
 }
 
-.feature-img {
-  max-width: 100%; height: auto;
+.awards-page .winner-card-simple h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #111827;
 }
 
-/* =========================================
-   6. RESPONSIVE DESIGN
-   ========================================= */
+.awards-page .winner-card-simple p {
+  margin: 4px 0 0 0;
+  color: #4b5563;
+}
+
 @media (max-width: 1024px) {
-  .winners-grid-6 {
+  .awards-page .winners-grid-6 {
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 24px;
   }
 }
 
 @media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.5rem; }
-  
-  .split-layout {
+  .awards-page .awards-hero {
+    padding: 56px 16px;
+  }
+
+  .awards-page .section-container {
+    padding: 44px 16px;
+  }
+
+  .awards-page .split-layout {
     flex-direction: column;
     text-align: center;
+    gap: 28px;
   }
-  
-  .winners-grid-3 {
+
+  .awards-page .img-side svg {
+    width: 190px;
+    height: auto;
+  }
+
+  .awards-page .award-list {
+    text-align: left;
+  }
+
+  .awards-page .winners-grid-3 {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
-  
-  .winners-grid-6 {
+
+  .awards-page .winners-grid-6 {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
-  
-  .winners-grid-2 {
-    flex-direction: column;
-    gap: 40px;
+
+  .awards-page .winners-grid-2 {
+    gap: 28px;
+  }
+
+  .awards-page .black-pill-btn {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 380px) {
+  .awards-page .winners-grid-6 {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import "./emptyState.css";
+import "./EmptyState.css";
 
 const EmptyState = ({
   title = "No Data Available",

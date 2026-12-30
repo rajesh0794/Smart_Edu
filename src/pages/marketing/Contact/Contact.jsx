@@ -17,7 +17,8 @@ const Contact = () => {
     message: ''
   });
   
-  const [status, setStatus] = useState(''); 
+  const [status, setStatus] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   // --- AUTO-FILL LOGIC ---
   useEffect(() => {
@@ -39,14 +40,23 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const name = formData.name.trim();
+    const phone = formData.phone.trim();
+    const email = formData.email.trim();
+    if (!name || !phone || !email) {
+      setStatus('Please fill in Name, Phone, and Email.');
+      return;
+    }
+
+    setSubmitting(true);
     setStatus('Submitting...');
 
     const data = new URLSearchParams();
-    data.append('Name', formData.name);
-    data.append('Phone', formData.phone);
-    data.append('Email', formData.email);
-    data.append('Purpose', formData.purpose);
-    data.append('Message', formData.message);
+    data.append('Name', name);
+    data.append('Phone', phone);
+    data.append('Email', email);
+    data.append('Purpose', formData.purpose.trim());
+    data.append('Message', formData.message.trim());
 
     try {
       await fetch(GOOGLE_SCRIPT_URL, {
@@ -54,10 +64,13 @@ const Contact = () => {
         body: data,
         mode: 'no-cors'
       });
-      setStatus('Success! Message sent.');
-      setFormData({ name: '', phone: '', email: '', purpose: '', message: '' }); 
+      setStatus('Success! Your inquiry has been sent.');
+      setFormData({ name: '', phone: '', email: '', purpose: '', message: '' });
     } catch (error) {
-      setStatus('Error sending message.');
+      console.error('Contact form error:', error);
+      setStatus('Error sending message. Please try again later.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -137,7 +150,9 @@ const Contact = () => {
                 <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Enter Message" rows="4"></textarea>
               </div>
 
-              <button type="submit" className="send-btn-green">Send</button>
+              <button type="submit" className="send-btn-green" disabled={submitting}>
+                {submitting ? 'Sending...' : 'Send'}
+              </button>
               
               {status && <p className="status-message">{status}</p>}
             </form>

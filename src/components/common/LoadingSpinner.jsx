@@ -1,23 +1,23 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
-import LoadingSpinner from '../common/LoadingSpinner';
+import './LoadingSpinner.css';
 
-const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { user, role, loading } = useAuth();
-  if (loading) {
-    return <LoadingSpinner fullScreen={true} />;
-  }
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (allowedRoles && !allowedRoles.includes(role)) {
-    return <Navigate to="/unauthorized" replace />;
-  }
-
-  return children;
+const LoadingSpinner = ({ fullScreen = false, message = 'Loading...' }) => {
+  return (
+    <div
+      className={`spinner-container${fullScreen ? ' fullscreen' : ''}`}
+      role="status"
+      aria-live="polite"
+      aria-label={message}
+      style={{ flexDirection: 'column', gap: '12px' }}
+    >
+      <div className="spinner" />
+      {message && (
+        <span style={{ color: '#4A5568', fontSize: '0.95rem', fontWeight: 500 }}>
+          {message}
+        </span>
+      )}
+    </div>
+  );
 };
 
-export default ProtectedRoute;
+export default LoadingSpinner;

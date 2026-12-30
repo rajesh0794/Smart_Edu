@@ -1,280 +1,342 @@
 import React, { useEffect, useState } from 'react';
-import { auth } from '../../firebase/config';
-import { onAuthStateChanged } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
 import Papa from 'papaparse';
+import { useAuth } from '../../hooks/useAuth';
+import { PARENT_DATA_CSV, normalizeSheetRow } from '../../config/sheets';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
-import './dashboardParent.css'; 
-
-// 🔴 IMPORTANT: Since you uploaded a NEW CSV, make sure you publish it to the web 
-// and update this link if it has changed.
-const PARENT_DATA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTCtsCuwnN68tJPVELlvg_6ejDMfyHfekuBM_XCzq06sg8if5ce4znq9xImcWunQiiXbK9tdS48Rj3m/pub?output=csv";
+import LoadingSpinner from '../../components/common/LoadingSpinner';
+import './dashboardParent.css';
 
 const DashboardParent = () => {
   const [student, setStudent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { user, loading: authLoading, logout } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // 1. Check Auth State
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        console.log("Logged in as:", user.email);
-        fetchStudentData(user.email);
-      } else {
-        navigate('/');
-      }
-    });
-    return () => unsubscribe();
-  }, [navigate]);
-
-  const fetchStudentData = async (email) => {
-    try {
-      const response = await fetch(PARENT_DATA_CSV);
-      if (!response.ok) throw new Error("Failed to fetch student data.");
-      
-      const csvText = await response.text();
-
-      Papa.parse(csvText, {
-        header: true,
-        skipEmptyLines: true,
-        complete: (results) => {
-          // Normalize keys to lowercase/trimmed to prevent mismatch
-          const cleanData = results.data.map(row => {
-            const newRow = {};
-            Object.keys(row).forEach(key => {
-              if(key) newRow[key.trim().toLowerCase()] = row[key]; 
-            });
-            return newRow;
-          });
-
-          // Find student by email
-          const foundStudent = cleanData.find(row => 
-            row.parent_email && row.parent_email.trim().toLowerCase() === email.trim().toLowerCase()
-          );
-
-          if (foundStudent) {
-            setStudent(foundStudent);
-          } else {
-            setError("No student record found for this email.");
-          }
-          setLoading(false);
-        },
-        error: (err) => {
-          console.error("CSV Parse Error:", err);
-          setError("Data processing failed.");
-          setLoading(false);
-        }
-      });
-    } catch (err) {
-      console.error("Fetch Error:", err);
-      setError("Network error. Please check connection.");
-      setLoading(false);
+    if (authLoading) return;
+    if (!user) {
+      navigate('/login', { replace: true });
+      return;
     }
-  };
 
-  // --- HELPER FUNCTIONS ---
+    let cancelled = false;
+
+    const fetchStudentData = async (email) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(PARENT_DATA_CSV);
+        if (!response.ok) {
+          throw new Error(`Failed to fetch student data (HTTP ${response.status}).`);
+        }
+
+        const csvText = await response.text();
+        if (cancelled) return;
+
+        Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (results) => {
+            if (cancelled) return;
+            const cleanData = results.data.map(normalizeSheetRow);
+            const foundStudent = cleanData.find(
+              (row) =>
+                row.parent_email &&
+                row.parent_email.toLowerCase() === email.trim().toLowerCase()
+            );
+
+            if (foundStudent) {
+              setStudent(foundStudent);
+            } else {
+              setError(`No student record found for ${email}.`);
+            }
+            setLoading(false);
+          },
+          error: (err) => {
+            if (cancelled) return;
+            console.error('CSV Parse Error:', err);
+            setError('Data processing failed. Please try again later.');
+            setLoading(false);
+          },
+        });
+      } catch (err) {
+        if (cancelled) return;
+        console.error('Fetch Error:', err);
+        setError('Network error while loading student profile. Please check your connection.');
+        setLoading(false);
+      }
+    };
+
+    fetchStudentData(user.email || '');
+    return () => {
+      cancelled = true;
+    };
+  }, [user, authLoading, navigate]);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+  };
 
   const openLink = (url) => {
-    if (url && url.startsWith("http")) window.open(url, "_blank");
-    else alert("Document pending upload.");
-  };
-
-  const getBadgeClass = (marks) => {
-    // Green if marks >= 35, Red if < 35
-    return Number(marks) >= 35 ? 'status-badge present' : 'status-badge absent';
-  };
-
-  // Fixes the "Not matching perc" issue
-  const formatPercentage = (val) => {
-    if (!val) return "0%";
-    
-    // 1. If it's already a string like "92.20%", return it directly
-    if (String(val).includes('%')) return val;
-    
-    const num = parseFloat(val);
-    
-    // 2. If it's a decimal like 0.828 (common in Excel/Sheets), convert to 82.8%
-    if (num < 1 && num > 0) {
-      return (num * 100).toFixed(1) + "%";
+    if (url && /^https?:\/\//i.test(url)) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      alert('Document pending upload.');
     }
-    
-    // 3. If it's a regular number like 85, return 85%
-    return num.toFixed(1) + "%";
   };
 
-  // --- RENDER STATES ---
+  const parseMark = (marks) => {
+    if (marks === undefined || marks === null || marks === '') return null;
+    const num = Number(marks);
+    return Number.isNaN(num) ? null : num;
+  };
 
-  if (loading) return (
-    <div className="page-wrapper">
-      <Navbar />
-      <div className="loading-screen">Loading Student Profile...</div>
-      <Footer />
-    </div>
-  );
+  const renderResultBadge = (marks) => {
+    const num = parseMark(marks);
+    if (num === null) return <span className="status-badge pending">N/A</span>;
+    return (
+      <span className={num >= 35 ? 'status-badge present' : 'status-badge absent'}>
+        {num >= 35 ? 'Pass' : 'Fail'}
+      </span>
+    );
+  };
 
-  if (error || !student) return (
-    <div className="page-wrapper">
-      <Navbar />
-      <div className="teacher-dash-wrapper" style={{textAlign:'center', marginTop:'80px'}}>
-        <h2 style={{color:'#d32f2f'}}>Access Error</h2>
-        <p>{error || "Unknown Error"}</p>
-        <button className="back-nav-btn" onClick={() => navigate('/')} style={{margin:'20px auto'}}>Go Home</button>
+  const formatPercentage = (val) => {
+    if (val === undefined || val === null || val === '') return '0%';
+    if (String(val).includes('%')) return String(val).trim();
+    const num = parseFloat(val);
+    if (Number.isNaN(num)) return '0%';
+    if (num > 0 && num < 1) return `${(num * 100).toFixed(1)}%`;
+    return `${num.toFixed(1)}%`;
+  };
+
+  if (authLoading || loading) {
+    return (
+      <div className="page-wrapper parent-portal">
+        <Navbar />
+        <div className="loading-screen">
+          <LoadingSpinner message="Loading Student Profile..." />
+        </div>
+        <Footer />
       </div>
-      <Footer />
-    </div>
-  );
+    );
+  }
 
-  // --- CALCULATIONS ---
-  const attendancePercent = student.days_present && student.total_working_days 
-    ? Math.round((student.days_present / student.total_working_days) * 100) 
-    : 0;
+  if (error || !student) {
+    return (
+      <div className="page-wrapper parent-portal">
+        <Navbar />
+        <div className="teacher-dash-wrapper" style={{ textAlign: 'center', marginTop: '60px' }}>
+          <div className="error-panel">
+            <h2 style={{ color: '#d32f2f', marginTop: 0 }}>Access Error</h2>
+            <p>{error || 'Unknown Error'}</p>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '20px' }}>
+              <button type="button" className="back-nav-btn" onClick={() => navigate('/')}>
+                Go Home
+              </button>
+              <button type="button" className="logout-pill-btn" onClick={handleLogout}>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
 
-  // --- MAIN DASHBOARD ---
+  const daysPresent = Number(student.days_present) || 0;
+  const totalWorkingDays = Number(student.total_working_days) || 0;
+  const attendancePercent =
+    totalWorkingDays > 0 ? Math.round((daysPresent / totalWorkingDays) * 100) : 0;
+
+  // Support both live sheet headers and students.csv headers
+  const weeklyPdf = student.weekly_test_pdf || student.weekly_marks_pdf;
+  const examsPdf = student.exams_pdf || student.exam_schedule_pdf;
+  const assignmentsPdf = student.pdf_assignments || student.assignment_pdf;
+
+  const semester1Rows = [
+    { label: 'English', marks: student.s1_eng },
+    { label: 'Mathematics', marks: student.s1_math },
+    { label: 'Science', marks: student.s1_science },
+    { label: 'Social Studies', marks: student.s1_social },
+    { label: 'First Language', marks: student.s1_first_lang },
+  ];
+
+  const semester2Rows = [
+    { label: 'English', marks: student.s2_eng },
+    { label: 'Mathematics', marks: student.s2_math },
+    { label: 'Science', marks: student.s2_science },
+    { label: 'Social Studies', marks: student.s2_social },
+    { label: 'First Language', marks: student.s2_first_lang },
+  ];
+
+  const downloadItems = [
+    { label: 'Report Card', desc: 'Download PDF', icon: '📄', color: 'border-blue', url: student.progress_report_pdf },
+    { label: 'Fee Structure', desc: 'View Receipt', icon: '💳', color: 'border-orange', url: student.fees_pdf },
+    { label: 'Weekly Tests', desc: 'View Answer Sheets', icon: '📝', color: 'border-green', url: weeklyPdf },
+    { label: 'Timetable', desc: 'Class Schedule', icon: '📅', color: 'border-yellow', url: student.timetable_pdf },
+    { label: 'Exam Dates', desc: 'Download Syllabus', icon: '📢', color: 'border-red', url: examsPdf },
+    { label: 'Attendance Sheet', desc: 'View Full Record', icon: '✅', color: 'border-green', url: student.attendance_pdf },
+    { label: 'Assignments', desc: 'Homework PDFs', icon: '📚', color: 'border-blue', url: assignmentsPdf },
+  ];
+
   return (
-    <div className="page-wrapper">
+    <div className="page-wrapper parent-portal">
       <Navbar />
 
       <div className="teacher-dash-wrapper">
-        
-        {/* 1. Header & Back Button */}
         <div className="dash-header-row">
-            <button className="back-nav-btn" onClick={() => navigate(-1)}>
-                <span>‹</span> Back
-            </button>
-            <div className="dash-pill-title">Parent Portal</div>
-            <div style={{width: '80px'}}></div>
+          <button type="button" className="back-nav-btn" onClick={() => navigate('/')}>
+            <span>‹</span> Home
+          </button>
+          <div className="dash-pill-title">Parent Portal</div>
+          <button type="button" className="logout-pill-btn" onClick={handleLogout}>
+            Sign Out
+          </button>
         </div>
 
-        {/* 2. Welcome Banner */}
         <div className="edu-banner teacher-banner">
           <div className="banner-inner">
             <h1>Welcome to SmartEdu</h1>
-            <h2 className="edu-logo-text">Student: <span>{student.student_name}</span></h2>
+            <h2 className="edu-logo-text">
+              Student: <span>{student.student_name}</span>
+            </h2>
           </div>
         </div>
 
-        {/* 3. Profile Stats Cards */}
         <div className="profile-stats-container">
-            {/* Student Card */}
-            <div className="teacher-profile-box border-blue">
-                <div className="teacher-avatar" style={{backgroundColor: '#e3f2fd', color:'#1565c0'}}>🎓</div>
-                <h3>{student.student_name}</h3>
-                <p>Reg No: {student.reg_no} | {student.class_section}</p>
+          <div className="teacher-profile-box border-blue">
+            <div className="teacher-avatar" style={{ backgroundColor: '#e3f2fd', color: '#1565c0' }}>
+              🎓
             </div>
+            <h3>{student.student_name}</h3>
+            <p>
+              Reg No: {student.reg_no || '—'} | {student.class_section || '—'}
+            </p>
+          </div>
 
-            {/* Teacher Card */}
-            <div className="teacher-profile-box border-green">
-                <div className="teacher-avatar" style={{backgroundColor: '#e8f5e9', color:'#2e7d32'}}>👩‍🏫</div>
-                <h3>In-Charge: {student.class_teacher}</h3>
-                <p>📞 {student.teacher_phone}</p>
-                <button 
-                  onClick={() => window.open(`tel:${student.teacher_phone}`)}
-                  style={{marginTop:'10px', fontSize:'0.8rem', padding:'8px 12px', cursor:'pointer', border:'none', background:'#f0f0f0', borderRadius:'5px', fontWeight:'bold'}}
-                >
-                  Call Teacher
-                </button>
+          <div className="teacher-profile-box border-green">
+            <div className="teacher-avatar" style={{ backgroundColor: '#e8f5e9', color: '#2e7d32' }}>
+              👩‍🏫
             </div>
+            <h3>In-Charge: {student.class_teacher || '—'}</h3>
+            <p>📞 {student.teacher_phone || 'Not listed'}</p>
+            {student.teacher_phone && (
+              <button
+                type="button"
+                onClick={() => window.open(`tel:${student.teacher_phone}`, '_self')}
+                className="call-teacher-btn"
+              >
+                Call Teacher
+              </button>
+            )}
+          </div>
 
-            {/* Attendance Card */}
-            <div className="stat-card border-yellow">
-                <h4>Attendance</h4>
-                <h2>{attendancePercent}%</h2>
-                <p style={{fontSize:'0.8rem', color:'#666', margin:0}}>
-                  ({student.days_present}/{student.total_working_days} Days Present)
-                </p>
-            </div>
+          <div className="stat-card border-yellow">
+            <h4>Attendance</h4>
+            <h2>{attendancePercent}%</h2>
+            <p style={{ fontSize: '0.8rem', color: '#666', margin: 0 }}>
+              ({daysPresent}/{totalWorkingDays} Days Present)
+            </p>
+          </div>
         </div>
 
-        {/* 4. TABLE: Summative Assessment 1 (Semester 1) */}
         <div className="dashboard-grid">
-            <div style={{width:'100%'}}>
-                <h3 className="section-title-blue">SUMMATIVE ASSESSMENT 1 (Semester 1)</h3>
-                <div className="table-container">
-                  <table className="student-table">
-                    <thead>
-                      <tr><th>Subject</th><th>Marks Obtained</th><th>Result</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>English</td><td>{student.s1_eng}</td><td><span className={getBadgeClass(student.s1_eng)}>{student.s1_eng >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Mathematics</td><td>{student.s1_math}</td><td><span className={getBadgeClass(student.s1_math)}>{student.s1_math >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Science</td><td>{student.s1_science}</td><td><span className={getBadgeClass(student.s1_science)}>{student.s1_science >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Social Studies</td><td>{student.s1_social}</td><td><span className={getBadgeClass(student.s1_social)}>{student.s1_social >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>First Language</td><td>{student.s1_first_lang}</td><td><span className={getBadgeClass(student.s1_first_lang)}>{student.s1_first_lang >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      {/* Total Row */}
-                      <tr style={{backgroundColor:'#e3f2fd', fontWeight:'bold'}}>
-                        <td>TOTAL</td>
-                        <td>{student.s1_total} / 500</td>
-                        <td>{formatPercentage(student.s1_percent)}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+          <div style={{ width: '100%' }}>
+            <h3 className="section-title-blue">SUMMATIVE ASSESSMENT 1 (Semester 1)</h3>
+            <div className="table-container">
+              <table className="student-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {semester1Rows.map((row) => (
+                    <tr key={row.label}>
+                      <td>{row.label}</td>
+                      <td>{row.marks || '—'}</td>
+                      <td>{renderResultBadge(row.marks)}</td>
+                    </tr>
+                  ))}
+                  <tr style={{ backgroundColor: '#e3f2fd', fontWeight: 'bold' }}>
+                    <td>TOTAL</td>
+                    <td>{student.s1_total || '0'} / 500</td>
+                    <td>{formatPercentage(student.s1_percent)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
         </div>
 
-        {/* 5. TABLE: Summative Assessment 2 (Semester 2) */}
-        <div className="dashboard-grid" style={{marginTop:'30px'}}>
-            <div style={{width:'100%'}}>
-                <h3 className="section-title-blue" style={{borderLeftColor: '#ff9800', color: '#e65100'}}>SUMMATIVE ASSESSMENT 2 (Semester 2)</h3>
-                <div className="table-container">
-                  <table className="student-table">
-                    <thead>
-                      <tr><th>Subject</th><th>Marks Obtained</th><th>Result</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>English</td><td>{student.s2_eng}</td><td><span className={getBadgeClass(student.s2_eng)}>{student.s2_eng >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Mathematics</td><td>{student.s2_math}</td><td><span className={getBadgeClass(student.s2_math)}>{student.s2_math >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Science</td><td>{student.s2_science}</td><td><span className={getBadgeClass(student.s2_science)}>{student.s2_science >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>Social Studies</td><td>{student.s2_social}</td><td><span className={getBadgeClass(student.s2_social)}>{student.s2_social >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      <tr><td>First Language</td><td>{student.s2_first_lang}</td><td><span className={getBadgeClass(student.s2_first_lang)}>{student.s2_first_lang >= 35 ? "Pass" : "Fail"}</span></td></tr>
-                      {/* Total Row */}
-                      <tr style={{backgroundColor:'#fff3e0', fontWeight:'bold'}}>
-                        <td>TOTAL</td>
-                        <td>{student.s2_total} / 500</td>
-                        <td>{formatPercentage(student.s2_percent)}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+        <div className="dashboard-grid" style={{ marginTop: '30px' }}>
+          <div style={{ width: '100%' }}>
+            <h3
+              className="section-title-blue"
+              style={{ borderLeftColor: '#ff9800', color: '#e65100' }}
+            >
+              SUMMATIVE ASSESSMENT 2 (Semester 2)
+            </h3>
+            <div className="table-container">
+              <table className="student-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {semester2Rows.map((row) => (
+                    <tr key={row.label}>
+                      <td>{row.label}</td>
+                      <td>{row.marks || '—'}</td>
+                      <td>{renderResultBadge(row.marks)}</td>
+                    </tr>
+                  ))}
+                  <tr style={{ backgroundColor: '#fff3e0', fontWeight: 'bold' }}>
+                    <td>TOTAL</td>
+                    <td>{student.s2_total || '0'} / 500</td>
+                    <td>{formatPercentage(student.s2_percent)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
         </div>
 
-        {/* 6. DOWNLOADS SECTION */}
-        <div style={{marginTop: '40px'}}>
-            <h3 className="section-title-blue" style={{borderLeftColor:'#2e7d32', color:'#2e7d32'}}>📂 DOWNLOADS & REPORTS</h3>
-            <div className="links-grid">
-                
-                <div onClick={() => openLink(student.progress_report_pdf)} className="link-card border-blue">
-                    <div className="link-icon">📄</div>
-                    <div className="link-info"><h5>Report Card</h5><p>Download PDF</p></div>
+        <div style={{ marginTop: '40px' }}>
+          <h3
+            className="section-title-blue"
+            style={{ borderLeftColor: '#2e7d32', color: '#2e7d32' }}
+          >
+            📂 DOWNLOADS &amp; REPORTS
+          </h3>
+          <div className="links-grid">
+            {downloadItems.map((item) => (
+              <button
+                type="button"
+                key={item.label}
+                onClick={() => openLink(item.url)}
+                className={`link-card ${item.color}`}
+              >
+                <div className="link-icon">{item.icon}</div>
+                <div className="link-info" style={{ textAlign: 'left' }}>
+                  <h5>{item.label}</h5>
+                  <p>{item.url ? item.desc : 'Pending Upload'}</p>
                 </div>
-
-                <div onClick={() => openLink(student.fees_pdf)} className="link-card border-orange">
-                    <div className="link-icon">💳</div>
-                    <div className="link-info"><h5>Fee Structure</h5><p>View Receipt</p></div>
-                </div>
-
-                <div onClick={() => openLink(student.weekly_test_pdf)} className="link-card border-green">
-                    <div className="link-icon">📝</div>
-                    <div className="link-info"><h5>Weekly Tests</h5><p>View Answer Sheets</p></div>
-                </div>
-
-                <div onClick={() => openLink(student.timetable_pdf)} className="link-card border-yellow">
-                    <div className="link-icon">📅</div>
-                    <div className="link-info"><h5>Timetable</h5><p>Class Schedule</p></div>
-                </div>
-
-                <div onClick={() => openLink(student.exams_pdf)} className="link-card border-red">
-                    <div className="link-icon">📢</div>
-                    <div className="link-info"><h5>Exam Dates</h5><p>Download Syllabus</p></div>
-                </div>
-
-            </div>
+              </button>
+            ))}
+          </div>
         </div>
-
       </div>
       <Footer />
     </div>

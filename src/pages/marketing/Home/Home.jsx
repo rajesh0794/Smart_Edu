@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 // Layout Components
@@ -23,6 +24,7 @@ const HeroSection = () => {
   const heroRef = useRef(null);
 
   const handleMouseMove = (e) => {
+    if (!heroRef.current) return;
     const { clientX, clientY } = e;
     const { offsetWidth, offsetHeight } = heroRef.current;
 
@@ -49,9 +51,7 @@ const HeroSection = () => {
       </div>
 
  
-<br>
-</br>
-<h1>
+      <h1>
         Discover, Improve, and Succeed Smarter with
         <span className="highlight"> SmartEdu.</span>
       </h1>
@@ -59,9 +59,9 @@ const HeroSection = () => {
         Empowering students with innovation, excellence, and seamless learning experiences.
       </p>
 
-      <a href="/admissions" className="cta-btn">
+      <Link to="/contact" className="cta-btn">
         Get Started
-      </a>
+      </Link>
     </section>
   );
 };

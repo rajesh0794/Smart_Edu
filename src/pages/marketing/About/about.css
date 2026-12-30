@@ -1,306 +1,376 @@
-/* =========================================
-   1. GLOBAL & VARIABLES
-   ========================================= */
-:root {
+/* Scoped to .about-page to prevent cross-page CSS collisions */
+.about-page {
   --primary-green: #1a5d1a;
   --dark-green: #0f3d0f;
   --cream-bg: #fdfbf7;
   --purple-bg: #2e1a47;
   --olive-bg: #556b2f;
-  --text-dark: #333;
-  --text-light: #555;
+  --text-dark: #1f2937;
+  --text-light: #4b5563;
   --white: #ffffff;
-  
-  --font-main: 'Inter', sans-serif; /* Ensure you have imported this font in index.css */
+  --font-main: 'Inter', 'Poppins', sans-serif;
   --font-serif: 'Georgia', serif;
-}
 
-.about-page {
   font-family: var(--font-main);
   color: var(--text-dark);
-  line-height: 1.6;
+  line-height: 1.65;
+  background-color: #ffffff;
 }
 
-.about-container {
+.about-page .about-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
-/* --- Utility Classes --- */
-.bold { font-weight: 700; }
-.highlight-green { color: var(--primary-green); }
-.green-text { color: var(--primary-green); font-weight: 500; }
-.link-text { color: var(--primary-green); text-decoration: underline; cursor: pointer; }
+.about-page .bold { font-weight: 700; }
+.about-page .highlight-green { color: var(--primary-green); }
+.about-page .green-text { color: var(--primary-green); font-weight: 500; }
+.about-page .link-text {
+  color: var(--primary-green);
+  text-decoration: underline;
+  font-weight: 600;
+}
 
-/* =========================================
-   2. HERO SECTION (Cream Background)
-   ========================================= */
-.about-hero-section {
-  background-color: var(--cream-bg);
-  padding: 80px 20px;
+.about-page .about-hero-section {
+  background: linear-gradient(180deg, #fffdf2 0%, #fef9e7 100%);
+  padding: 88px 20px;
   text-align: center;
-  border-bottom: 1px solid #e8e8a0;
+  border-bottom: 1px solid #efe7b8;
 }
 
-.about-hero-content {
-  max-width: 800px;
+.about-page .about-hero-content {
+  max-width: 820px;
   margin: 0 auto;
 }
 
-.about-hero-content h1 {
-  font-size: 3rem;
-  line-height: 1.2;
-  margin-bottom: 30px;
+.about-page .about-hero-content h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+  line-height: 1.18;
+  margin: 0 0 24px 0;
   font-weight: 800;
+  color: #111827;
 }
 
-.about-hero-content .quote {
+.about-page .about-hero-content .quote {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  color: var(--text-light);
-  margin-bottom: 15px;
+  font-size: 1.15rem;
+  color: #374151;
+  margin: 0 0 12px 0;
   font-style: italic;
 }
 
-.about-hero-content .quote-sub {
+.about-page .about-hero-content .quote-sub {
   font-family: var(--font-serif);
   font-size: 1rem;
-  color: #777;
-  margin-bottom: 30px;
+  color: #6b7280;
+  margin: 0 0 30px 0;
 }
 
-.black-btn {
-  background-color: #000;
+.about-page .black-btn {
+  display: inline-block;
+  background-color: #111827;
   color: var(--white);
-  padding: 12px 30px;
+  padding: 12px 32px;
   border: none;
-  border-radius: 30px;
+  border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s ease;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease;
 }
 
-.black-btn:hover {
+.about-page .black-btn:hover {
   background-color: var(--primary-green);
+  transform: translateY(-2px);
 }
 
-/* =========================================
-   3. SPLIT SECTIONS (Text + Image)
-   ========================================= */
-.split-section {
+.about-page .split-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 50px;
-  padding: 50px 0;
+  padding: 56px 0;
 }
 
-.text-content {
+.about-page .text-content {
   flex: 1;
   color: var(--text-dark);
 }
 
-.image-content {
+.about-page .text-content p {
+  margin: 0 0 16px 0;
+  font-size: 1.02rem;
+}
+
+.about-page .image-content {
   flex: 1;
 }
 
-.section-title {
-  font-size: 2rem;
-  margin-bottom: 20px;
-  
+.about-page .section-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+  margin: 0 0 20px 0;
+  color: #111827;
+  line-height: 1.28;
 }
 
-.illustration-img, .photo-img {
+.about-page .illustration-img,
+.about-page .photo-img {
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  display: block;
 }
 
-/* =========================================
-   4. WHY JOIN US LIST
-   ========================================= */
-.why-join-section {
-  padding: 80px 0;
-  display: flex; 
+.about-page .why-join-section {
+  padding: 72px 0;
+  display: flex;
   gap: 50px;
+  align-items: flex-start;
 }
 
-.why-join-title h2 {
-  font-size: 2.5rem;
+.about-page .why-join-title {
+  flex: 1;
+}
+
+.about-page .why-join-title h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
   line-height: 1.2;
-  color: var(--text-dark);
+  color: #111827;
+  margin: 0;
 }
 
-.why-join-list {
+.about-page .why-join-list {
   flex: 2;
 }
 
-.why-join-list ol {
-  padding-left: 20px;
+.about-page .why-join-list ol {
+  padding-left: 22px;
+  margin: 0;
 }
 
-.why-join-list li {
-  margin-bottom: 15px;
-  font-size: 1.1rem;
+.about-page .why-join-list li {
+  margin-bottom: 14px;
+  font-size: 1.05rem;
   color: var(--text-light);
 }
 
-/* =========================================
-   5. HOW IT WORKS (Purple Section)
-   ========================================= */
-.how-it-works-section {
-  background-color: var(--purple-bg);
+.about-page .how-it-works-section {
+  background: linear-gradient(135deg, #2e1a47 0%, #3f2460 100%);
   color: var(--white);
-  padding: 80px 40px;
-  margin: 60px 0;
-  border-radius: 20px;
+  padding: 72px 40px;
+  margin: 48px 0;
+  border-radius: 22px;
   text-align: center;
 }
 
-.section-heading-center {
-  font-size: 2.5rem;
-  margin-bottom: 50px;
+.about-page .section-heading-center {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  margin: 0 0 44px 0;
+  color: #ffffff;
 }
 
-.steps-grid {
+.about-page .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 24px;
   text-align: left;
 }
 
-.step-card {
-  padding: 25px;
-  background: rgba(255, 255, 255, 0.08); /* Glass effect */
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.about-page .step-card {
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.step-number {
-  font-size: 3rem;
+.about-page .step-number {
+  font-size: 2.8rem;
   font-weight: 800;
-  opacity: 0.3;
+  color: rgba(255, 255, 255, 0.35);
   margin-bottom: 10px;
+  line-height: 1;
 }
 
-.step-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  color: #b5a2d3; /* Light purple tint */
+.about-page .step-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 12px 0;
+  color: #e9d5ff;
 }
 
-.step-card p {
-  color: #9d9d9d;
+.about-page .step-card p {
+  color: #f3f4f6;
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  margin: 0;
 }
 
-/* =========================================
-   6. LIVING OUR MISSION (Olive Section)
-   ========================================= */
-.living-mission-section {
-  background-color: var(--olive-bg);
+.about-page .living-mission-section {
+  background: linear-gradient(135deg, #4b5d2a 0%, #5e7335 100%);
   color: var(--white);
-  padding: 80px 40px;
-  margin: 60px 0;
-  border-radius: 20px;
+  padding: 72px 40px;
+  margin: 48px 0 64px 0;
+  border-radius: 22px;
 }
 
-.mission-header {
+.about-page .mission-header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 44px;
 }
 
-.mission-header h2 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+.about-page .mission-header h2 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  margin: 0 0 10px 0;
+  color: #ffffff;
 }
 
-.quotes-grid {
+.about-page .mission-header p {
+  color: #ecfccb;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.about-page .quotes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 24px;
 }
 
-.quote-card {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 30px;
-  border-radius: 12px;
-  position: relative;
+.about-page .quote-card {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.quote-icon {
-  font-size: 4rem;
-  font-family: serif;
-  line-height: 1;
-  opacity: 0.4;
-  margin-bottom: -20px;
+.about-page .quote-icon {
+  font-size: 3.5rem;
+  font-family: Georgia, serif;
+  line-height: 0.8;
+  opacity: 0.45;
+  margin-bottom: 8px;
   color: #dcedc8;
 }
 
-.quote-text {
-  font-size: 1.1rem;
+.about-page .quote-text {
+  font-size: 1.05rem;
   font-style: italic;
-  margin-bottom: 20px;
+  margin: 0 0 18px 0;
   line-height: 1.6;
-  position: relative;
-  z-index: 1;
+  color: #ffffff;
 }
 
-.quote-author {
+.about-page .quote-author {
   font-weight: 700;
   text-align: right;
   font-size: 0.95rem;
-  color: #dcedc8; /* Light green tint */
-  margin-top: 10px;
+  color: #d9f99d;
+  margin: 0;
 }
 
-/* =========================================
-   7. RESPONSIVE DESIGN (Mobile)
-   ========================================= */
-@media (max-width: 768px) {
-  /* Hero */
-  .about-hero-content h1 {
-    font-size: 2rem;
-  }
+/* Embedded CTA banner styling */
+.about-page .cta-section {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  padding: 64px 20px;
+  text-align: center;
+}
 
-  /* Split Sections */
-  .split-section {
-    flex-direction: column;
-    padding: 40px 0;
-    gap: 30px;
-    strong:var(--purple-bg)
-  }
+.about-page .cta-section h2 {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 0 0 24px 0;
+}
 
-  /* Handle Reverse Mobile Order */
-  .split-section.reverse-mobile {
-    flex-direction: column-reverse;
-    
-  }
+.about-page .cta-section .cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  background-color: #ffffff;
+  color: #166534;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
 
-  /* Why Join Us */
-  .why-join-section {
-    flex-direction: column;
-    gap: 20px;
-  }
+.about-page .cta-section .cta-btn:hover {
+  background-color: #fef08a;
+  color: #14532d;
+  transform: translateY(-2px);
+}
 
-  /* Grids to Single Column */
-  .steps-grid, 
-  .quotes-grid {
+@media (max-width: 900px) {
+  .about-page .steps-grid,
+  .about-page .quotes-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .how-it-works-section,
-  .living-mission-section {
-    padding: 40px 20px;
-    margin: 40px 0;
+@media (max-width: 768px) {
+  .about-page .about-container {
+    padding: 0 16px;
   }
-  
-  .section-heading-center,
-  .mission-header h2 {
-    font-size: 2rem;
+
+  .about-page .about-hero-section {
+    padding: 52px 16px;
+  }
+
+  .about-page .about-hero-content .quote {
+    font-size: 1rem;
+  }
+
+  .about-page .about-hero-content .quote-sub {
+    font-size: 0.92rem;
+  }
+
+  .about-page .black-btn {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .about-page .split-section {
+    flex-direction: column;
+    padding: 32px 0;
+    gap: 22px;
+  }
+
+  .about-page .split-section.reverse-mobile {
+    flex-direction: column-reverse;
+  }
+
+  .about-page .why-join-section {
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px 0;
+  }
+
+  .about-page .how-it-works-section,
+  .about-page .living-mission-section {
+    padding: 34px 18px;
+    margin: 28px 0;
+    border-radius: 16px;
+  }
+
+  .about-page .step-card,
+  .about-page .quote-card {
+    padding: 20px;
+  }
+
+  .about-page .cta-section {
+    padding: 44px 16px;
+  }
+
+  .about-page .cta-section .cta-btn {
+    width: 100%;
+    max-width: 260px;
   }
 }

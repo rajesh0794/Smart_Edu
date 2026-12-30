@@ -10,7 +10,6 @@ const AcademicCalendar = () => {
   // If you put 'calendar.pdf' inside your 'public' folder, use "/calendar.pdf"
   const PDF_DOWNLOAD_LINK = "/assets/SmartEdu-Academic-Calendar-2025.pdf"; 
 
-  // Sample Data for Monthly Events
   const monthEvents = [
     { month: "June 2025", events: [{ date: "12th", name: "School Reopens" }, { date: "21st", name: "International Yoga Day" }] },
     { month: "July 2025", events: [{ date: "15th", name: "Unit Test 1 Begins" }, { date: "28th", name: "World Nature Conservation Day" }] },
@@ -18,6 +17,10 @@ const AcademicCalendar = () => {
     { month: "September 2025", events: [{ date: "5th", name: "Teachers' Day" }, { date: "20th", name: "Half-Yearly Exams Begin" }] },
     { month: "October 2025", events: [{ date: "2nd", name: "Gandhi Jayanti" }, { date: "25th", name: "Science Exhibition" }] },
     { month: "November 2025", events: [{ date: "14th", name: "Children's Day / Sports Meet" }, { date: "20th", name: "Unit Test 2 Begins" }] },
+    { month: "December 2025", events: [{ date: "22nd", name: "Mathematics Day" }, { date: "25th", name: "Christmas Holiday" }] },
+    { month: "January 2026", events: [{ date: "14th", name: "Pongal / Makar Sankranti" }, { date: "26th", name: "Republic Day Celebration" }] },
+    { month: "February 2026", events: [{ date: "15th", name: "Annual Cultural Day" }, { date: "28th", name: "National Science Day" }] },
+    { month: "March 2026", events: [{ date: "10th", name: "Final Examinations Begin" }, { date: "31st", name: "Academic Year Closing" }] },
   ];
 
   return (
@@ -30,7 +33,7 @@ const AcademicCalendar = () => {
           <h1>
             Plan, Prepare, and <br />
             Progress with <br />
-            <span className="text-white">SmartEdu.</span>
+            <span className="text-highlight">SmartEdu.</span>
           </h1>
           <p className="hero-sub">
             Stay ahead of your schedule. Keep track of exams, holidays, and events 
